@@ -2,6 +2,10 @@
 
 import { useRef, useState, useSyncExternalStore } from "react";
 import { ArrowRight, ChevronDown, CloudUpload } from "lucide-react";
+<<<<<<< HEAD
+import { MagneticButton } from "@/components/animation";
+=======
+>>>>>>> origin/main
 import { business } from "@/content/business";
 
 const subscribe = () => () => {};
@@ -254,10 +258,19 @@ export function HeroQuoteForm() {
         </p>
       )}
 
+<<<<<<< HEAD
+      <MagneticButton fill="dark" fullWidth strength={6}>
+        <button className="hq-submit" type="submit" disabled={!ready}>
+          <span>Request a Free Quote</span>
+          <ArrowRight size={17} strokeWidth={2.4} aria-hidden="true" />
+        </button>
+      </MagneticButton>
+=======
       <button className="hq-submit" type="submit" disabled={!ready}>
         <span>Request a Free Quote</span>
         <ArrowRight size={17} strokeWidth={2.4} aria-hidden="true" />
       </button>
+>>>>>>> origin/main
 
       {result && (
         <div className="hq-result" ref={resultRef} tabIndex={-1}>

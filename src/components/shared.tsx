@@ -4,6 +4,10 @@ import { ArrowUpRight, Phone } from "lucide-react";
 import { DesktopNav } from "./desktop-nav";
 import { MobileNav } from "./mobile-nav";
 import { NavbarMotion } from "./animation/navbar-motion";
+<<<<<<< HEAD
+import { MagneticButton } from "./animation/magnetic-button";
+=======
+>>>>>>> origin/main
 import { business, sampleHref } from "@/content/business";
 
 export function Wordmark() {
@@ -40,12 +44,23 @@ export function Header() {
                   <span className="header-phone-number">{business.phone}</span>
                 </span>
               </a>
+<<<<<<< HEAD
+              <MagneticButton fill="accent">
+                <Link className="header-quote-btn" href="/get-a-quote/">
+                  <span>Get a Quote</span>
+                  <span className="header-quote-circle" aria-hidden="true">
+                    <ArrowUpRight size={17} strokeWidth={2.4} />
+                  </span>
+                </Link>
+              </MagneticButton>
+=======
               <Link className="header-quote-btn" href="/get-a-quote/">
                 <span>Get a Quote</span>
                 <span className="header-quote-circle" aria-hidden="true">
                   <ArrowUpRight size={17} strokeWidth={2.4} />
                 </span>
               </Link>
+>>>>>>> origin/main
             </div>
             <MobileNav />
           </div>
@@ -124,9 +139,17 @@ export function QuoteCTA() {
             turnaround time.
           </p>
         </div>
+<<<<<<< HEAD
+        <MagneticButton fill="dark">
+          <Link className="button button-gold" href="/get-a-quote/">
+            Request a Project Quote <span aria-hidden="true">↗</span>
+          </Link>
+        </MagneticButton>
+=======
         <Link className="button button-gold" href="/get-a-quote/">
           Request a Project Quote <span aria-hidden="true">↗</span>
         </Link>
+>>>>>>> origin/main
       </div>
     </section>
   );

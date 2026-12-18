@@ -2,6 +2,10 @@ import Link from "next/link";
 import type { ServiceContent } from "@/content/services";
 import { Breadcrumbs } from "@/lib/seo";
 import { FAQ, QuoteCTA } from "./shared";
+<<<<<<< HEAD
+import { MagneticButton } from "@/components/animation";
+=======
+>>>>>>> origin/main
 import { sampleHref } from "@/content/business";
 export function ServicePage({ service }: { service: ServiceContent }) {
   return (
@@ -14,9 +18,17 @@ export function ServicePage({ service }: { service: ServiceContent }) {
           <p className="eyebrow">Trade expertise / {service.name}</p>
           <h1>{service.title}</h1>
           <p className="lead">{service.intro}</p>
+<<<<<<< HEAD
+          <MagneticButton fill="dark">
+            <Link className="button" href="/get-a-quote/">
+              Request a Project Quote ↗
+            </Link>
+          </MagneticButton>
+=======
           <Link className="button" href="/get-a-quote/">
             Request a Project Quote ↗
           </Link>
+>>>>>>> origin/main
         </section>
       </div>
       <section className="scope-section">
