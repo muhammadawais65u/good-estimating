@@ -1,5 +1,3 @@
-import { business } from "./business";
-
 export interface ServiceShowcaseItem {
   code: string;
   number: string;
@@ -337,35 +335,47 @@ export const processSteps = [
 ] as const;
 export const homepageFaqs = [
   [
-    "What information do you need for a quote?",
-    "Share your drawings, specifications, required trades, project location and bid deadline. Include available schedules and addenda, and tell us whether you need quantities only or material and labor costs as well.",
+    "How long does a construction estimate take?",
+    "Most estimates are delivered in 24 to 48 hours. Larger or more complex projects may take longer, and we confirm the delivery date before work begins. Rush delivery is available when your bid date is close.",
   ],
   [
-    "Can you estimate a single trade?",
-    "Yes. You can request mechanical, electrical or plumbing estimating for a single trade, or a combined MEP package. The included work is confirmed in your quotation.",
+    "What do I need to send you?",
+    "Send your drawings and specifications (PDF, DWG, or DXF), any addenda, your bid date, and the scope you need priced. Sketches, floor plans, and permit sets are fine if that’s what you have.",
   ],
   [
-    "Do you provide material and labor costs?",
-    "Yes. Material and labor cost estimates are available alongside quantities where ordered. Quantity-only takeoffs and priced estimates are distinct scopes; your quotation confirms which you will receive.",
+    "Can you work with partial or conceptual plans?",
+    "Yes. We’ll tell you what can be estimated, list every assumption, and prepare a preliminary estimate you can refine as the design develops.",
   ],
   [
-    "How much do your services cost?",
-    "Fees depend on the scope, drawing complexity, required trades and project requirements. Send your project information so we can review the work and confirm a project-specific price.",
+    "Can you estimate a single trade, or only full projects?",
+    "Both. We prepare single-trade estimates such as concrete, drywall, plumbing, or electrical, as well as full-project estimates across all CSI divisions.",
   ],
   [
-    "How long will my estimate take?",
-    "Turnaround depends on the scope, complexity and project requirements. Include your bid deadline when you enquire; the estimated delivery schedule is confirmed after reviewing the project.",
+    "What is included in my estimate?",
+    "An editable Excel takeoff organized by CSI division, color-coded PDF markups, a cost breakdown for labor, materials, and equipment, and a clear list of inclusions, exclusions, and assumptions.",
   ],
   [
-    "Which software do you use?",
-    `We use ${business.software.slice(0, -1).join(", ")}, and ${business.software.at(-1)}.`,
+    "How accurate are your estimates?",
+    "Estimates are built from your documents using current pricing for your project location and are reviewed by a senior estimator before delivery. Accuracy also depends on how complete the drawings are, which is why we list every assumption.",
   ],
   [
-    "Can I request a sample?",
-    `Yes. Email ${business.email} with the trade you are interested in and request a sample.`,
+    "Why should I outsource construction estimating?",
+    "Outsourcing lets you bid more projects without the salary, benefits, and software costs of a full-time estimator. You pay per project or per month, and you can scale up during busy bid seasons.",
   ],
   [
-    "What should I send if drawings or addenda change?",
-    "Send the revised documents so we can review whether the changes affect the agreed scope, fee, or delivery schedule.",
+    "Do you use U.S. labor and material costs?",
+    "Yes. Every estimate is priced with current labor and material costs for your project’s location, and any pricing assumptions are listed in the estimate.",
+  ],
+  [
+    "How much do your estimating services cost?",
+    "Each project gets a fixed quote after we review your plans, based on scope and plan size. Monthly plans are priced to fit your bid volume. There are no long-term contracts, and you’re under no obligation to accept the quote.",
+  ],
+  [
+    "Do you offer free revisions?",
+    "Yes. When drawings or addenda change, we update your estimate at no extra charge for minor changes. Major scope changes are quoted upfront before we start.",
+  ],
+  [
+    "Is my project information confidential?",
+    "Yes. We keep your documents and pricing private and will sign an NDA on request.",
   ],
 ] as const;
