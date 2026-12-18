@@ -47,12 +47,16 @@ export function SmoothScroll({ enabled = false, options }: SmoothScrollProps) {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+<<<<<<< HEAD
     // Sync ScrollTrigger positions once Lenis and fonts are ready
     const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
     document.fonts?.ready.then(() => ScrollTrigger.refresh()).catch(() => {});
 
     return () => {
       cancelAnimationFrame(rafId);
+=======
+    return () => {
+>>>>>>> origin/main
       gsap.ticker.remove(tick);
       gsap.ticker.lagSmoothing(500, 33);
       lenis.destroy();

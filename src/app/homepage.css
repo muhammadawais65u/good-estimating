@@ -10,7 +10,11 @@
   overflow: hidden;
   background: var(--color-hero-bg);
   color: var(--color-on-dark);
+<<<<<<< HEAD
   padding: 84px 0 38px;
+=======
+  padding: 108px 0 60px;
+>>>>>>> origin/main
   border-bottom: 1px solid var(--color-dark-border);
 }
 
@@ -86,7 +90,11 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+<<<<<<< HEAD
   padding: 5px 13px;
+=======
+  padding: 6px 14px;
+>>>>>>> origin/main
   border-radius: var(--radius-pill);
   background: rgb(255 255 255 / 0.05);
   border: 1px solid rgb(255 255 255 / 0.12);
@@ -96,7 +104,11 @@
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--color-on-dark);
+<<<<<<< HEAD
   margin-bottom: 14px;
+=======
+  margin-bottom: 22px;
+>>>>>>> origin/main
 }
 
 .hero-label::before {
@@ -111,11 +123,19 @@
 
 .homepage .hero-title {
   color: var(--color-on-dark);
+<<<<<<< HEAD
   font-size: clamp(2.15rem, 3.4vw, 3.45rem);
   font-weight: var(--fw-extrabold);
   line-height: 1.04;
   letter-spacing: var(--ls-h1);
   margin-bottom: 14px;
+=======
+  font-size: clamp(2.3rem, 3.65vw, 3.7rem);
+  font-weight: var(--fw-extrabold);
+  line-height: 1.04;
+  letter-spacing: var(--ls-h1);
+  margin-bottom: 18px;
+>>>>>>> origin/main
 }
 
 .hero-title-accent {
@@ -124,19 +144,32 @@
 }
 
 .homepage .hero-lead {
+<<<<<<< HEAD
   font-size: 0.95rem;
   line-height: 1.55;
   color: var(--color-on-dark-muted);
   max-width: 480px;
   margin-bottom: 20px;
+=======
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--color-on-dark-muted);
+  max-width: 480px;
+  margin-bottom: 26px;
+>>>>>>> origin/main
 }
 
 .hero-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
+<<<<<<< HEAD
   gap: 20px;
   margin-bottom: 26px;
+=======
+  gap: 22px;
+  margin-bottom: 34px;
+>>>>>>> origin/main
 }
 
 .hero-cta-primary {
@@ -197,6 +230,7 @@
   transform: translateX(4px);
 }
 
+<<<<<<< HEAD
 /* Numbered heading/progress strip (01 First reply / 02 Estimate in) */
 .hero-timings {
   display: grid;
@@ -278,6 +312,41 @@
 }
 
 .hero-timing-item.is-active .hero-timing-detail {
+=======
+/* Horizontal Stats Strip (matches Buildra reference) */
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, auto));
+  justify-content: start;
+  gap: var(--space-4) 36px;
+  margin: 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--color-dark-border);
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 5px;
+}
+
+.hero-stat dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-on-dark-muted);
+}
+
+.hero-stat dd {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: clamp(1.3rem, 1.75vw, 1.65rem);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: var(--ls-heading);
+  line-height: 1.1;
+>>>>>>> origin/main
   color: var(--color-on-dark);
 }
 
@@ -296,23 +365,39 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
+<<<<<<< HEAD
   padding: 14px 20px;
+=======
+  padding: 18px 24px;
+>>>>>>> origin/main
   background: var(--color-primary-dark);
   border-bottom: 1px solid var(--color-dark-border);
 }
 
 .hq-card-eyebrow {
   font-family: var(--font-mono);
+<<<<<<< HEAD
   font-size: 0.65rem;
+=======
+  font-size: 0.68rem;
+>>>>>>> origin/main
   font-weight: var(--fw-medium);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--color-accent);
+<<<<<<< HEAD
   margin: 0 0 3px;
 }
 
 .hero-quote-card h2 {
   font-size: 1.15rem;
+=======
+  margin: 0 0 4px;
+}
+
+.hero-quote-card h2 {
+  font-size: 1.25rem;
+>>>>>>> origin/main
   font-weight: var(--fw-bold);
   line-height: 1.2;
   letter-spacing: -0.015em;
@@ -323,30 +408,50 @@
 .hq-card-badge {
   flex-shrink: 0;
   font-family: var(--font-mono);
+<<<<<<< HEAD
   font-size: 0.62rem;
+=======
+  font-size: 0.65rem;
+>>>>>>> origin/main
   font-weight: var(--fw-medium);
   letter-spacing: 0.08em;
   color: var(--color-on-dark-muted);
   border: 1px solid var(--color-dark-border);
   border-radius: var(--radius);
+<<<<<<< HEAD
   padding: 4px 8px;
+=======
+  padding: 5px 10px;
+>>>>>>> origin/main
   white-space: nowrap;
 }
 
 .hq-card-body {
+<<<<<<< HEAD
   padding: 16px 20px 18px;
+=======
+  padding: 22px 24px 24px;
+>>>>>>> origin/main
 }
 
 .hero-quote-form {
   display: flex;
   flex-direction: column;
+<<<<<<< HEAD
   gap: 11px;
+=======
+  gap: 14px;
+>>>>>>> origin/main
 }
 
 .hq-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
+<<<<<<< HEAD
   gap: 10px;
+=======
+  gap: var(--space-3);
+>>>>>>> origin/main
 }
 
 .hq-field {
@@ -356,12 +461,20 @@
 .hq-label {
   display: block;
   font-family: var(--font-mono);
+<<<<<<< HEAD
   font-size: 0.66rem;
+=======
+  font-size: 0.7rem;
+>>>>>>> origin/main
   font-weight: var(--fw-semibold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-heading);
+<<<<<<< HEAD
   margin-bottom: 4px;
+=======
+  margin-bottom: 6px;
+>>>>>>> origin/main
 }
 
 .hq-req {
@@ -372,12 +485,21 @@
 .hero-quote-form input[type="email"],
 .hero-quote-form select {
   margin-top: 0;
+<<<<<<< HEAD
   height: 38px;
   padding: 6px 11px;
   background: var(--color-white);
   border: var(--border-strong);
   border-radius: 7px;
   font-size: 0.84rem;
+=======
+  height: 42px;
+  padding: var(--space-2) 12px;
+  background: var(--color-white);
+  border: var(--border-strong);
+  border-radius: 8px;
+  font-size: var(--fs-small);
+>>>>>>> origin/main
 }
 
 .hq-select-wrap {
@@ -419,11 +541,19 @@
   display: flex;
   align-items: center;
   gap: 8px;
+<<<<<<< HEAD
   padding: 7px 10px;
   background: var(--color-white);
   border: var(--border);
   border-radius: 7px;
   font-size: 0.8rem;
+=======
+  padding: 9px 11px;
+  background: var(--color-white);
+  border: var(--border);
+  border-radius: 8px;
+  font-size: 0.82rem;
+>>>>>>> origin/main
   font-weight: var(--fw-medium);
   color: var(--color-heading);
   cursor: pointer;
@@ -448,11 +578,19 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+<<<<<<< HEAD
   gap: 3px;
   border: 1.5px dashed var(--color-border-strong);
   border-radius: 9px;
   background: var(--color-white);
   padding: 12px 14px;
+=======
+  gap: 4px;
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: 10px;
+  background: var(--color-white);
+  padding: 16px 14px;
+>>>>>>> origin/main
   text-align: center;
   cursor: pointer;
   transition:
@@ -532,7 +670,11 @@
   gap: 10px;
   width: 100%;
   margin-top: 2px;
+<<<<<<< HEAD
   padding: 11px 18px;
+=======
+  padding: 13px 20px;
+>>>>>>> origin/main
   border: 0;
   border-radius: 8px;
   background: var(--color-accent);
@@ -603,6 +745,7 @@
   border-bottom: var(--border);
 }
 
+<<<<<<< HEAD
 /* ---- About Us Section (02 / WHO WE ARE) ---- */
 .home-about {
   position: relative;
@@ -1159,6 +1302,8 @@
   margin: 0;
 }
 
+=======
+>>>>>>> origin/main
 .capability-strip ul {
   display: grid;
   grid-template-columns: 1.2fr 0.85fr 1fr 0.95fr;
@@ -1201,6 +1346,7 @@
   max-width: 650px;
 }
 
+<<<<<<< HEAD
 /* ---- Services Showcase (03 / WHAT WE DO — Sticky Inspection Panel + 6 Cards) ---- */
 .services-showcase {
   position: relative;
@@ -3904,6 +4050,9 @@
 }
 
 /* ---- Core services (legacy helper) ---- */
+=======
+/* ---- Core services ---- */
+>>>>>>> origin/main
 .core-services {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3917,7 +4066,11 @@
   border: var(--border);
   border-top: 2px solid var(--color-accent);
   border-radius: var(--radius);
+<<<<<<< HEAD
   background: var(--color-white);
+=======
+  background: var(--color-bg);
+>>>>>>> origin/main
 }
 
 .core-services .service-number {
@@ -4134,6 +4287,7 @@
   }
 }
 
+<<<<<<< HEAD
 @media (max-width: 1080px) {
   .deliv-grid {
     grid-template-columns: 1fr;
@@ -4315,6 +4469,9 @@
     padding: 4px 9px;
   }
 
+=======
+@media (max-width: 960px) {
+>>>>>>> origin/main
   .homepage .home-hero {
     padding: 116px 0 56px;
   }
@@ -4365,6 +4522,7 @@
 
   .hero-actions {
     gap: var(--space-4);
+<<<<<<< HEAD
   }
 
   .hero-timings {
@@ -4557,6 +4715,18 @@
   .final-cta-banner {
     padding: 32px 22px;
     border-radius: 18px;
+=======
+    margin-bottom: var(--space-6);
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .hero-stat dd {
+    font-size: 1.25rem;
+>>>>>>> origin/main
   }
 
   .homepage .hero-container {

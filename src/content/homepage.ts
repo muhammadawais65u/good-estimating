@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 export interface ServiceShowcaseItem {
   code: string;
   number: string;
@@ -141,6 +142,9 @@ export const estimatingServices: readonly ServiceShowcaseItem[] = [
     ],
   },
 ];
+=======
+import { business } from "./business";
+>>>>>>> origin/main
 
 export const coreServices = [
   {
@@ -165,6 +169,7 @@ export const coreServices = [
     link: "Explore the trades we cover",
   },
 ] as const;
+<<<<<<< HEAD
 export interface TradeShowcaseItem {
   division: string;
   name: string;
@@ -285,6 +290,8 @@ export const csiTrades: readonly TradeShowcaseItem[] = [
   },
 ];
 
+=======
+>>>>>>> origin/main
 export const priorityTrades = [
   {
     name: "Mechanical",
@@ -335,6 +342,7 @@ export const processSteps = [
 ] as const;
 export const homepageFaqs = [
   [
+<<<<<<< HEAD
     "How long does a construction estimate take?",
     "Most estimates are delivered in 24 to 48 hours. Larger or more complex projects may take longer, and we confirm the delivery date before work begins. Rush delivery is available when your bid date is close.",
   ],
@@ -377,5 +385,37 @@ export const homepageFaqs = [
   [
     "Is my project information confidential?",
     "Yes. We keep your documents and pricing private and will sign an NDA on request.",
+=======
+    "What information do you need for a quote?",
+    "Share your drawings, specifications, required trades, project location and bid deadline. Include available schedules and addenda, and tell us whether you need quantities only or material and labor costs as well.",
+  ],
+  [
+    "Can you estimate a single trade?",
+    "Yes. You can request mechanical, electrical or plumbing estimating for a single trade, or a combined MEP package. The included work is confirmed in your quotation.",
+  ],
+  [
+    "Do you provide material and labor costs?",
+    "Yes. Material and labor cost estimates are available alongside quantities where ordered. Quantity-only takeoffs and priced estimates are distinct scopes; your quotation confirms which you will receive.",
+  ],
+  [
+    "How much do your services cost?",
+    "Fees depend on the scope, drawing complexity, required trades and project requirements. Send your project information so we can review the work and confirm a project-specific price.",
+  ],
+  [
+    "How long will my estimate take?",
+    "Turnaround depends on the scope, complexity and project requirements. Include your bid deadline when you enquire; the estimated delivery schedule is confirmed after reviewing the project.",
+  ],
+  [
+    "Which software do you use?",
+    `We use ${business.software.slice(0, -1).join(", ")}, and ${business.software.at(-1)}.`,
+  ],
+  [
+    "Can I request a sample?",
+    `Yes. Email ${business.email} with the trade you are interested in and request a sample.`,
+  ],
+  [
+    "What should I send if drawings or addenda change?",
+    "Send the revised documents so we can review whether the changes affect the agreed scope, fee, or delivery schedule.",
+>>>>>>> origin/main
   ],
 ] as const;
