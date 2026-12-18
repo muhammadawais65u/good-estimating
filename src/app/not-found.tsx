@@ -1,8 +1,5 @@
 import Link from "next/link";
-<<<<<<< HEAD
 import { MagneticButton } from "@/components/animation";
-=======
->>>>>>> origin/main
 export default function NotFound() {
   return (
     <div className="page-hero-band">
@@ -18,17 +15,11 @@ export default function NotFound() {
           services or tell us about your project.
         </p>
         <div className="actions">
-<<<<<<< HEAD
           <MagneticButton fill="dark">
             <Link className="button" href="/">
               Back to Home ↗
             </Link>
           </MagneticButton>
-=======
-          <Link className="button" href="/">
-            Back to Home ↗
-          </Link>
->>>>>>> origin/main
           <Link className="text-link" href="/get-a-quote/">
             Request a Quote
           </Link>

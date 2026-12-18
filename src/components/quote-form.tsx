@@ -1,10 +1,7 @@
 "use client";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { prepareQuote } from "@/lib/quote";
-<<<<<<< HEAD
 import { MagneticButton } from "@/components/animation";
-=======
->>>>>>> origin/main
 const subscribe = () => () => {};
 export function QuoteForm() {
   // Do not allow a native GET submission to put enquiry details in the URL
@@ -140,17 +137,11 @@ export function QuoteForm() {
           {error}
         </p>
       )}
-<<<<<<< HEAD
       <MagneticButton fill="dark">
         <button className="button" type="submit" disabled={!ready}>
           Prepare Email <span aria-hidden="true">↗</span>
         </button>
       </MagneticButton>
-=======
-      <button className="button" type="submit" disabled={!ready}>
-        Prepare Email <span aria-hidden="true">↗</span>
-      </button>
->>>>>>> origin/main
       <noscript>
         <p>
           Preparing an email requires JavaScript. Please send your project

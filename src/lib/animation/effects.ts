@@ -78,13 +78,9 @@ const FADE_FROM: Record<FadeVariant, gsap.TweenVars> = {
   card: { y: DISTANCE.card },
 };
 
-<<<<<<< HEAD
 /** Fade Up / Down / Left / Right, card reveal and staggered group reveal.
  *  SEO-safe: never sets visibility:hidden; uses transform + opacity with
  *  immediateRender:false so sections remain visible and never disappear. */
-=======
-/** Fade Up / Down / Left / Right, card reveal and staggered group reveal. */
->>>>>>> origin/main
 export function fadeReveal(
   targets: gsap.TweenTarget,
   triggerEl: Element,
@@ -92,7 +88,6 @@ export function fadeReveal(
   opts: TimingOptions & TriggerOptions = {},
 ) {
   const isCard = variant === "card";
-<<<<<<< HEAD
   return gsap.from(targets, {
     opacity: 0,
     ...FADE_FROM[variant],
@@ -104,22 +99,6 @@ export function fadeReveal(
     clearProps: "opacity,transform",
     scrollTrigger: scrollTriggerVars(triggerEl, opts),
   });
-=======
-  return gsap.fromTo(
-    targets,
-    { autoAlpha: 0, ...FADE_FROM[variant] },
-    {
-      autoAlpha: 1,
-      x: 0,
-      y: 0,
-      duration: opts.duration ?? (isCard ? DURATION.card : DURATION.fadeUp),
-      delay: opts.delay ?? 0,
-      stagger: opts.stagger ?? 0,
-      ease: opts.ease ?? EASE.default,
-      scrollTrigger: scrollTriggerVars(triggerEl, opts),
-    },
-  );
->>>>>>> origin/main
 }
 
 /**
