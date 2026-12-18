@@ -1,6 +1,5 @@
 "use client";
 
-<<<<<<< HEAD
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { gsap, SplitText, useGSAP } from "@/lib/animation/gsap";
@@ -20,19 +19,6 @@ const HERO_TIMINGS = [
     heading: "Estimate in",
     detail: "24 to 48 hours",
   },
-=======
-import { useRef } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { gsap, SplitText, useGSAP } from "@/lib/animation/gsap";
-import { DURATION, EASE, STAGGER } from "@/lib/animation/config";
-import { motionSafe } from "@/lib/animation/effects";
-import { HeroQuoteForm } from "./hero-quote-form";
-
-const HERO_STATS = [
-  { value: "24–48 hrs", label: "Turnaround" },
-  { value: "2", label: "Estimator Reviews" },
-  { value: "$0", label: "Quote Cost" },
->>>>>>> origin/main
 ] as const;
 
 export function HeroSection() {
@@ -40,7 +26,6 @@ export function HeroSection() {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const ambientGlowRef = useRef<HTMLDivElement>(null);
   const followGlowRef = useRef<HTMLDivElement>(null);
-<<<<<<< HEAD
   const [activeTiming, setActiveTiming] = useState(0);
 
   useEffect(() => {
@@ -50,8 +35,6 @@ export function HeroSection() {
     }, 4500);
     return () => window.clearInterval(id);
   }, []);
-=======
->>>>>>> origin/main
 
   useGSAP(
     () => {
@@ -127,7 +110,6 @@ export function HeroSection() {
           },
         });
 
-<<<<<<< HEAD
         // 4. Staggered reveal for hero copy, actions, timings, and quote card
         const tl = gsap.timeline({ defaults: { ease: EASE.default } });
         tl.from(".hero-stagger", {
@@ -135,32 +117,15 @@ export function HeroSection() {
           autoAlpha: 0,
           duration: DURATION.fadeUp,
           stagger: 0.08,
-=======
-        // 4. Staggered reveal for hero copy, actions, stats, and quote card
-        const tl = gsap.timeline({ defaults: { ease: EASE.default } });
-        tl.from(".hero-stagger", {
-          y: 26,
-          autoAlpha: 0,
-          duration: DURATION.fadeUp,
-          stagger: 0.09,
->>>>>>> origin/main
           delay: 0.08,
         }).from(
           ".hero-quote-card",
           {
-<<<<<<< HEAD
             y: 30,
             autoAlpha: 0,
             duration: DURATION.card,
           },
           0.2,
-=======
-            y: 34,
-            autoAlpha: 0,
-            duration: DURATION.card,
-          },
-          0.22,
->>>>>>> origin/main
         );
 
         return () => {
@@ -206,7 +171,6 @@ export function HeroSection() {
           </p>
 
           <div className="hero-actions hero-stagger">
-<<<<<<< HEAD
             <MagneticButton fill="dark">
               <a className="hero-cta-primary" href="#hero-quote-form">
                 <span>Get My Free Quote</span>
@@ -215,21 +179,12 @@ export function HeroSection() {
                 </span>
               </a>
             </MagneticButton>
-=======
-            <a className="hero-cta-primary" href="#hero-quote-form">
-              <span>Get My Free Quote</span>
-              <span className="hero-cta-circle" aria-hidden="true">
-                <ArrowUpRight size={17} strokeWidth={2.4} />
-              </span>
-            </a>
->>>>>>> origin/main
             <a className="hero-cta-secondary" href="#deliverables">
               <span>See What&apos;s Included</span>
               <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
             </a>
           </div>
 
-<<<<<<< HEAD
           <div className="hero-timings hero-stagger">
             {HERO_TIMINGS.map((item, index) => {
               const isActive = activeTiming === index;
@@ -253,16 +208,6 @@ export function HeroSection() {
               );
             })}
           </div>
-=======
-          <dl className="hero-stats hero-stagger">
-            {HERO_STATS.map((stat) => (
-              <div key={stat.label} className="hero-stat">
-                <dt>{stat.label}</dt>
-                <dd>{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
->>>>>>> origin/main
         </div>
 
         <aside

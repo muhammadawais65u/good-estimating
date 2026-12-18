@@ -1,10 +1,7 @@
 import Link from "next/link";
 import { Breadcrumbs, pageMetadata } from "@/lib/seo";
 import { business, sampleHref } from "@/content/business";
-<<<<<<< HEAD
 import { MagneticButton } from "@/components/animation";
-=======
->>>>>>> origin/main
 export const metadata = pageMetadata(
   "Contact Good Estimating LLC | Discuss Your Project",
   "Contact Good Estimating LLC by email or phone to discuss construction takeoffs, MEP estimates or a project-specific quote.",
@@ -68,17 +65,11 @@ export default function Page() {
           <h2>Have a project ready?</h2>
           <p>Use our quote form to put the important details in one email.</p>
         </div>
-<<<<<<< HEAD
         <MagneticButton fill="dark">
           <Link className="button" href="/get-a-quote/">
             Request a Quote ↗
           </Link>
         </MagneticButton>
-=======
-        <Link className="button" href="/get-a-quote/">
-          Request a Quote ↗
-        </Link>
->>>>>>> origin/main
       </section>
     </>
   );
