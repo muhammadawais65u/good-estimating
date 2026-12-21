@@ -1,28 +1,26 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
-import { ArrowRight, ChevronDown, CloudUpload } from "lucide-react";
+import {
+  startTransition,
+  useActionState,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  CloudUpload,
+  LoaderCircle,
+} from "lucide-react";
 import { MagneticButton } from "@/components/animation";
 import { business } from "@/content/business";
+import { PROJECT_TYPES, SERVICES } from "@/lib/quote";
+import { submitQuote, type QuoteState } from "@/app/actions/quote";
 
 const subscribe = () => () => {};
-
-const PROJECT_TYPES = [
-  "Residential Construction",
-  "Commercial Construction",
-  "Industrial Construction",
-  "Institutional / Healthcare",
-  "Renovation / Tenant Improvement",
-  "Civil / Infrastructure",
-  "Other",
-] as const;
-
-const SERVICES = [
-  "Cost Estimating",
-  "Material Takeoffs",
-  "Quantity Takeoffs",
-  "BOQ Preparation",
-] as const;
 
 export function HeroQuoteForm() {
   const ready = useSyncExternalStore(
@@ -32,20 +30,37 @@ export function HeroQuoteForm() {
   );
   const [files, setFiles] = useState<string[]>([]);
   const [isDragging, setIsDragging] = useState(false);
-  const [error, setError] = useState("");
-  const [copyStatus, setCopyStatus] = useState("");
-  const [result, setResult] = useState<{ summary: string; href: string } | null>(
-    null,
+  const [clientError, setError] = useState("");
+  const [state, formAction, pending] = useActionState(
+    async (prev: QuoteState, data: FormData) => {
+      const res = await submitQuote(prev, data);
+      if (res?.ok) {
+        formRef.current?.reset();
+        setFiles([]);
+      }
+      return res;
+    },
+    undefined,
   );
+  const error = clientError || (state && !state.ok ? state.error : "");
+  const formRef = useRef<HTMLFormElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const errorRef = useRef<HTMLParagraphElement>(null);
+
+  // React to the server's answer: clear the form on success, focus messages.
+  // Move focus to the server's answer so screen readers announce it.
+  useEffect(() => {
+    if (!state) return;
+    requestAnimationFrame(() =>
+      (state.ok ? resultRef : errorRef).current?.focus(),
+    );
+  }, [state]);
 
   function addFileList(list: FileList | null) {
     if (!list || list.length === 0) return;
     const names = Array.from(list).map((f) => f.name);
     setFiles((prev) => Array.from(new Set([...prev, ...names])).slice(0, 10));
-    setResult(null);
   }
 
   function removeFile(name: string) {
@@ -54,67 +69,38 @@ export function HeroQuoteForm() {
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setCopyStatus("");
     const data = new FormData(event.currentTarget);
     const fullName = String(data.get("fullName") ?? "").trim();
     const workEmail = String(data.get("workEmail") ?? "").trim();
-    const projectType = String(data.get("projectType") ?? "").trim();
-    const services = data
-      .getAll("services")
-      .map(String)
-      .filter((s) => (SERVICES as readonly string[]).includes(s));
-
     if (!fullName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(workEmail)) {
       setError("Please enter your full name and a valid work email.");
-      setResult(null);
       requestAnimationFrame(() => errorRef.current?.focus());
       return;
     }
-
-    const filesNote = files.length
-      ? `${files.join(", ")} (please attach these file(s) before sending)`
-      : "None selected (or share a link in your email)";
-
-    const summary = [
-      "Project Scope Submission — Good Estimating LLC",
-      "",
-      `Full Name: ${fullName}`,
-      `Work Email: ${workEmail}`,
-      `Project Type: ${projectType || "Not specified"}`,
-      `Service Needed: ${services.length ? services.join(", ") : "Not specified"}`,
-      `Project Drawings: ${filesNote}`,
-    ].join("\n");
-
-    const href = `mailto:${business.email}?subject=${encodeURIComponent(
-      "Project Quote Request — " + (projectType || "Construction Estimate"),
-    )}&body=${encodeURIComponent(summary)}`;
-
     setError("");
-    setResult({ summary, href });
-    requestAnimationFrame(() => resultRef.current?.focus());
-  }
-
-  async function copySummary() {
-    if (!result) return;
-    try {
-      await navigator.clipboard.writeText(result.summary);
-      setCopyStatus(`Copied! Paste into an email to ${business.email}.`);
-    } catch {
-      setCopyStatus("Select and copy the summary below to email us.");
-    }
+    files.forEach((name) => data.append("fileNames", name));
+    // Calling the action ourselves (instead of <form action>) keeps the
+    // visitor's input in place if the server returns an error.
+    startTransition(() => formAction(data));
   }
 
   return (
     <form
       id="hero-quote-form"
       className="hero-quote-form"
+      ref={formRef}
       onSubmit={handleSubmit}
-      onChange={() => {
-        setResult(null);
-        setCopyStatus("");
-      }}
       noValidate
     >
+      <input type="hidden" name="source" value="hero" />
+      {/* Honeypot: hidden from people, filled in by spam bots */}
+      <div className="hp-field" aria-hidden="true">
+        <label>
+          Website
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+
       <div className="hq-row">
         <label className="hq-field">
           <span className="hq-label">
@@ -181,7 +167,7 @@ export function HeroQuoteForm() {
       </fieldset>
 
       <div className="hq-field">
-        <span className="hq-label">UPLOAD PROJECT DRAWINGS (OPTIONAL)</span>
+        <span className="hq-label">PROJECT DRAWINGS (OPTIONAL)</span>
         <div
           className={`hq-dropzone${isDragging ? " is-dragging" : ""}`}
           onDragOver={(e) => {
@@ -203,7 +189,7 @@ export function HeroQuoteForm() {
               fileInputRef.current?.click();
             }
           }}
-          aria-label="Click to attach PDF, CAD, DWG, or Specs"
+          aria-label="List the PDF, CAD, DWG or spec files you will send"
         >
           <input
             ref={fileInputRef}
@@ -224,10 +210,10 @@ export function HeroQuoteForm() {
             aria-hidden="true"
           />
           <span className="hq-upload-title">
-            Click to attach PDF, CAD, DWG, or Specs
+            Select your PDF, CAD, DWG or Specs
           </span>
           <span className="hq-upload-sub">
-            Or share a link after submitting
+            We&apos;ll reply with a link to send the files
           </span>
         </div>
       </div>
@@ -256,32 +242,40 @@ export function HeroQuoteForm() {
       )}
 
       <MagneticButton fill="dark" fullWidth strength={6}>
-        <button className="hq-submit" type="submit" disabled={!ready}>
-          <span>Request a Free Quote</span>
-          <ArrowRight size={17} strokeWidth={2.4} aria-hidden="true" />
+        <button
+          className="hq-submit"
+          type="submit"
+          disabled={!ready || pending}
+        >
+          {pending ? (
+            <>
+              <span>Sending…</span>
+              <LoaderCircle
+                size={17}
+                strokeWidth={2.4}
+                className="spin"
+                aria-hidden="true"
+              />
+            </>
+          ) : (
+            <>
+              <span>Request a Free Quote</span>
+              <ArrowRight size={17} strokeWidth={2.4} aria-hidden="true" />
+            </>
+          )}
         </button>
       </MagneticButton>
 
-      {result && (
-        <div className="hq-result" ref={resultRef} tabIndex={-1}>
-          <p className="hq-result-title">Your quote email is ready</p>
-          <p className="hq-result-note">
-            Open your email app to review, attach your plans, and send to{" "}
-            {business.email}.
+      {state?.ok && (
+        <div className="hq-result" ref={resultRef} tabIndex={-1} role="status">
+          <p className="hq-result-title">
+            <CheckCircle2 size={18} strokeWidth={2.4} aria-hidden="true" />{" "}
+            Request received
           </p>
-          <div className="hq-result-actions">
-            <a className="button" href={result.href}>
-              Open Email Draft ↗
-            </a>
-            <button
-              className="button button-outline"
-              type="button"
-              onClick={copySummary}
-            >
-              Copy Summary
-            </button>
-          </div>
-          {copyStatus && <p role="status">{copyStatus}</p>}
+          <p className="hq-result-note">
+            Thank you. Our estimating team will be in touch by email soon.
+            Questions in the meantime? Email {business.email}.
+          </p>
         </div>
       )}
     </form>

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { business } from "@/content/business";
-import { Header, Footer } from "@/components/shared";
-import { CustomCursor, SmoothScroll } from "@/components/animation";
-import { indexable, JsonLd } from "@/lib/seo";
+import { indexable } from "@/lib/seo";
 import { archivo, jetbrainsMono } from "./fonts";
 import "./globals.css";
 
@@ -16,6 +14,11 @@ export const metadata: Metadata = {
     ? { google: process.env.GOOGLE_SITE_VERIFICATION }
     : undefined,
 };
+
+/**
+ * Root shell shared by the public site `(site)` and the admin area `(admin)`.
+ * Site chrome (header, footer, smooth scroll, cursor) lives in (site)/layout.
+ */
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -28,36 +31,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: animationFlagScript }} />
       </head>
-      <body>
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-        <SmoothScroll enabled />
-        <CustomCursor />
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <JsonLd
-          value={{
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            "@id": business.url + "/#organization",
-            name: business.name,
-            url: business.url,
-            email: business.email,
-            telephone: "+17278702818",
-            address: {
-              "@type": "PostalAddress",
-              name: "Mailing Address",
-              streetAddress: business.street,
-              addressLocality: "Harrisonville",
-              addressRegion: "MO",
-              postalCode: "64701",
-              addressCountry: "US",
-            },
-          }}
-        />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
