@@ -24,15 +24,29 @@ Open http://localhost:3000. For a production preview, run `npm run build` follow
 - `src/app/globals.css`: responsive design tokens and styles; system fonts, no external font downloads.
 - `public/brand/README.md`: exact asset path and instructions for the missing owner-supplied logo. Temporary text wordmark only.
 
-## Quote preparation
+## Backend: quote forms, dashboard and email
 
-The homepage has an enquiry preparation panel in the hero and one shared form at `#quote`. Name, email, location and at least one trade are required; notes and document link are optional.
+Both quote forms (homepage hero and `/get-a-quote/`) submit to a Server Action (`src/app/actions/quote.ts`). It validates every field again on the server (`src/lib/quote.ts`), drops spam caught by a hidden honeypot field, allows 5 submissions per visitor IP per hour (IP is stored only as a salted hash), saves the lead in Postgres and emails an alert through Resend with the visitor as reply-to. If email is not configured or fails, the lead is still saved and the dashboard shows the email status.
 
-No email provider or credentials existed in the repository. The form validates enquiry details, creates an encoded mailto draft and displays a copyable summary. **It does not send email.** The visitor must open and send the draft in an email application, or copy the summary and email `info@goodestimatings.com`. Long mailto links may exceed an email application's limits; the copyable summary remains available. Browser clipboard failures have a manual selection fallback. The quote page also supplies a direct email option without JavaScript.
+The hero form lists drawing file names only; files are not uploaded. The team asks for files when replying.
 
-Information is held only in component memory, with no local storage, uploads, submission API, analytics or submission logging. A page refresh clears the form state. No retention policy is asserted for email received by the business.
+**Dashboard:** `/login/` → `/dashboard/` (overview, 14-day chart, pipeline) and `/dashboard/leads/` (search, status filter, detail page with status, private notes and delete). Admin passwords are hashed with scrypt; sessions are signed httpOnly cookies (7 days); login is limited to 5 failed attempts per IP per 15 minutes. `src/proxy.ts` only does quick redirects. The real check is `requireAdmin()` in every dashboard page and admin action. The admin area is always noindex.
 
-To add server-side delivery: select an owner-approved provider and verified sender, add credentials to server-only environment variables, add a server action or route handler with independent validation and field-length limits, validate document links, add request-size limits, honeypot and rate limiting, and send to the fixed business recipient using the validated enquiry email only as reply-to. Never log submissions or document links. Handle provider errors accessibly, preserve user input, and report acceptance only after a confirmed provider response (acceptance is not a delivery guarantee). Test rejection, timeout, spam prevention and retry behavior. Replace the form's explicit draft wording only after the integration is working.
+### Setup
+
+1. Create a Neon project and copy the **pooled** connection string.
+2. Copy `.env.example` to `.env.local` and fill in `DATABASE_URL`, `SESSION_SECRET` (the file has a command to generate one), and optionally `RESEND_API_KEY` and `MAIL_FROM`.
+3. Create the tables and the first admin:
+
+   ```sh
+   npm run db:setup -- --admin you@goodestimatings.com "a-strong-password" "Your Name"
+   ```
+
+   Running it again is safe. Running it with an existing email resets that admin's password.
+4. In Resend, verify the `goodestimatings.com` domain (DNS records) and use an address on it for `MAIL_FROM`.
+5. On Netlify, add the same variables under Site configuration → Environment variables, then redeploy.
+
+Database schema: `db/schema.sql`.
 
 ## Indexing and launch
 
@@ -44,4 +58,4 @@ All canonicals point to `https://goodestimatings.com` with trailing slashes. The
 
 ## Next batch
 
-Add original Electrical, Plumbing and combined MEP service pages using the shared template; update live links and sitemap together. Integrate the real logo and approved estimate samples when supplied, with sample components only once usable material exists. Configure server-side email if desired. Complete the production URL/redirect review before a separately authorized launch.
+Add original Electrical, Plumbing and combined MEP service pages using the shared template; update live links and sitemap together. Integrate the real logo and approved estimate samples when supplied, with sample components only once usable material exists. Complete the production URL/redirect review before a separately authorized launch.

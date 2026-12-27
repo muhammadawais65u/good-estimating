@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { MagneticButton } from "@/components/animation";
+import { Header, Footer } from "@/components/shared";
+// Rendered by the root layout (outside the (site) group), so it adds the site
+// header and footer itself.
 export default function NotFound() {
   return (
+    <>
+    <Header />
+    <main id="main">
     <div className="page-hero-band">
       <section className="inner-hero container">
         <p className="eyebrow">404 / Page not found</p>
@@ -26,5 +32,8 @@ export default function NotFound() {
         </div>
       </section>
     </div>
+    </main>
+    <Footer />
+    </>
   );
 }
