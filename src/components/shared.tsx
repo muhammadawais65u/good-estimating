@@ -92,7 +92,7 @@ export function Footer() {
         className="container footer-navigation"
         aria-label="Footer navigation"
       >
-        <Link href="/#services">Services</Link>
+        <Link href="/services/">Services</Link>
         <Link href="/mechanical-estimating-services/">
           Mechanical estimating
         </Link>

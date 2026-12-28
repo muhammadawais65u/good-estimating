@@ -13,6 +13,7 @@ export const business = {
 export const sampleHref = `mailto:${business.email}?subject=Request%20a%20Sample`;
 export const pages = [
   "/",
+  "/services/",
   "/mechanical-estimating-services/",
   "/about/",
   "/contact/",

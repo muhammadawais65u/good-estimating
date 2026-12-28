@@ -1,0 +1,1006 @@
+/* About Us page — matches the homepage industrial dark/cream/orange design system. */
+
+.about-page {
+  background: var(--color-bg);
+}
+
+.ab-container {
+  width: min(1200px, calc(100% - var(--container-gutter) * 2));
+  margin-inline: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.ab-accent {
+  color: var(--color-accent);
+}
+
+/* Shared pills & eyebrow rows */
+.ab-eyebrow-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 16px;
+}
+
+.ab-pill-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  border: var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  color: var(--color-heading);
+}
+
+.ab-pill-light::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.ab-pill-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  color: var(--color-on-dark);
+}
+
+.ab-pill-dark::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  box-shadow: 0 0 0 3px rgb(255 100 30 / 0.25);
+}
+
+.ab-index-light {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: var(--ls-label);
+  color: var(--color-text);
+}
+
+.ab-index-dark {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: var(--ls-label);
+  color: var(--color-on-dark-muted);
+}
+
+/* ---- 01. Dark Architectural Hero ---- */
+.ab-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-hero-bg);
+  color: var(--color-on-dark);
+  padding: 96px 0 64px;
+  border-bottom: 1px solid var(--color-dark-border);
+}
+
+.ab-grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--color-hero-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-hero-grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.ab-hero-glow {
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 560px;
+  height: 560px;
+  border-radius: var(--radius-pill);
+  background: radial-gradient(
+    circle,
+    rgb(255 100 30 / 0.22) 0%,
+    rgb(255 100 30 / 0.06) 45%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.ab-hero .breadcrumbs {
+  padding-top: 8px;
+  padding-bottom: 18px;
+  color: var(--color-on-dark-muted);
+}
+
+.ab-hero .breadcrumbs a {
+  color: var(--color-accent);
+}
+
+.ab-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 440px);
+  align-items: center;
+  gap: 52px;
+}
+
+.ab-hero-title {
+  color: var(--color-on-dark);
+  font-size: clamp(2.2rem, 3.6vw, 3.65rem);
+  font-weight: var(--fw-extrabold);
+  line-height: 1.05;
+  letter-spacing: var(--ls-h1);
+  margin: 0 0 18px;
+}
+
+.ab-hero-lead {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-on-dark-muted);
+  max-width: 580px;
+  margin: 0 0 28px;
+}
+
+.ab-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.ab-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 6px 6px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-dark);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+}
+
+.ab-cta-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-accent);
+  transition: transform var(--dur-button) var(--ease-out);
+}
+
+.ab-cta-primary:hover .ab-cta-circle {
+  transform: translate(1px, -1px) scale(1.05);
+}
+
+.ab-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1.5px solid var(--color-accent);
+  color: var(--color-on-dark);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: var(--fw-semibold);
+}
+
+.ab-cta-secondary:hover {
+  color: var(--color-accent);
+}
+
+.ab-hero-photo-frame {
+  position: relative;
+  border-radius: 18px;
+  border: 1px solid var(--color-dark-border);
+  background: var(--color-dark-section);
+  padding: 10px;
+  box-shadow: 0 24px 56px rgb(0 0 0 / 0.36);
+}
+
+.ab-hero-photo-inner {
+  position: relative;
+  aspect-ratio: 4 / 4.2;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ab-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ab-photo-tag {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 13px;
+  border-radius: 8px;
+  background: rgb(15 17 19 / 0.84);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.08em;
+  color: var(--color-on-dark);
+}
+
+.ab-photo-tag span:first-child {
+  color: var(--color-accent);
+}
+
+/* ---- Light & Dark Section Bands ---- */
+.ab-light-band {
+  background: var(--color-bg);
+  padding-block: var(--section-space);
+}
+
+.ab-light-band.is-ruled {
+  border-top: var(--border);
+}
+
+.ab-dark-band {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-hero-bg);
+  color: var(--color-on-dark);
+  padding-block: var(--section-space);
+  border-block: 1px solid var(--color-dark-border);
+}
+
+.ab-h2-light {
+  font-size: clamp(1.9rem, 3vw, 2.85rem);
+  font-weight: var(--fw-extrabold);
+  line-height: 1.08;
+  letter-spacing: var(--ls-h1);
+  color: var(--color-heading);
+  margin: 0 0 14px;
+}
+
+.ab-h2-dark {
+  font-size: clamp(1.9rem, 3vw, 2.85rem);
+  font-weight: var(--fw-extrabold);
+  line-height: 1.08;
+  letter-spacing: var(--ls-h1);
+  color: var(--color-on-dark);
+  margin: 0 0 14px;
+}
+
+.ab-sub-light {
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--color-text);
+  max-width: 680px;
+  margin: 0 0 36px;
+}
+
+.ab-sub-dark {
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--color-on-dark-muted);
+  max-width: 680px;
+  margin: 0 0 36px;
+}
+
+/* ---- 02. Dual Editorial Cards (Outsourced + Why Contractors Come to Us) ---- */
+.ab-dual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.ab-dual-card {
+  padding: 32px 30px;
+  border-radius: 18px;
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  border-top: 3px solid var(--color-accent);
+}
+
+.ab-dual-card.is-dark {
+  background: var(--color-hero-bg);
+  border-color: var(--color-dark-border);
+  border-top: 3px solid var(--color-accent);
+  color: var(--color-on-dark);
+}
+
+.ab-dual-card h2 {
+  font-size: clamp(1.45rem, 2.1vw, 1.9rem);
+  font-weight: var(--fw-extrabold);
+  line-height: 1.15;
+  margin: 0 0 16px;
+}
+
+.ab-dual-card.is-dark h2 {
+  color: var(--color-on-dark);
+}
+
+.ab-dual-card p {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--color-text);
+  margin: 0 0 14px;
+}
+
+.ab-dual-card.is-dark p {
+  color: var(--color-on-dark-muted);
+}
+
+.ab-dual-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- 03. What We Stand For (5 Principles Grid) ---- */
+.ab-stand-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ab-stand-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 24px 22px;
+  transition:
+    border-color var(--dur-button) var(--ease-out),
+    transform var(--dur-button) var(--ease-out),
+    box-shadow var(--dur-button) var(--ease-out);
+}
+
+.ab-stand-card:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgb(255 100 30 / 0.08);
+}
+
+.ab-stand-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.ab-icon-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.ab-stand-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+.ab-stand-card h3 {
+  font-size: 1.12rem;
+  font-weight: var(--fw-extrabold);
+  color: var(--color-heading);
+  margin: 0 0 8px;
+}
+
+.ab-stand-card p {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* ---- 04. Interactive 5-Step Estimate Verification Pipeline ---- */
+.ab-pipeline {
+  margin-bottom: 48px;
+}
+
+.ab-pipeline-bar {
+  width: 100%;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-dark-border);
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.ab-pipeline-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  border-radius: var(--radius-pill);
+  transition: width 0.4s var(--ease-out);
+}
+
+.ab-pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ab-step-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 20px 16px;
+  background: rgb(255 255 255 / 0.03);
+  border: 1px solid var(--color-dark-border);
+  border-radius: 14px;
+  color: var(--color-on-dark);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-button) var(--ease-out),
+    background-color var(--dur-button) var(--ease-out),
+    transform var(--dur-button) var(--ease-out);
+}
+
+.ab-step-card.is-reached {
+  border-top: 2px solid var(--color-accent);
+}
+
+.ab-step-card.is-active {
+  background: rgb(255 255 255 / 0.065);
+  border-color: var(--color-accent);
+  transform: translateY(-3px);
+}
+
+.ab-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.ab-step-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: var(--fw-bold);
+  color: var(--color-accent);
+}
+
+.ab-step-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgb(255 100 30 / 0.14);
+  color: var(--color-accent);
+}
+
+.ab-step-card h3 {
+  font-size: 1rem;
+  font-weight: var(--fw-extrabold);
+  color: var(--color-on-dark);
+  margin: 0 0 8px;
+}
+
+.ab-step-card p {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--color-on-dark-muted);
+  margin: 0;
+}
+
+/* Honesty Callout ("What we won't promise you") */
+.ab-honesty-box {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 36px;
+  padding: 32px;
+  border-radius: 18px;
+  background: rgb(255 100 30 / 0.07);
+  border: 1px solid rgb(255 100 30 / 0.35);
+}
+
+.ab-honesty-box h2 {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: var(--fw-extrabold);
+  color: var(--color-on-dark);
+  margin: 12px 0 0;
+}
+
+.ab-honesty-copy p {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--color-on-dark-muted);
+  margin: 0 0 14px;
+}
+
+.ab-honesty-copy p:last-child {
+  margin-bottom: 0;
+  color: var(--color-on-dark);
+  font-weight: var(--fw-medium);
+}
+
+/* ---- 05. What We Estimate + Estimators Who Know the Trade ---- */
+.ab-sectors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.ab-sector-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-accent);
+  border-radius: 14px;
+  padding: 22px 20px;
+}
+
+.ab-sector-card h3 {
+  font-size: 1.08rem;
+  font-weight: var(--fw-extrabold);
+  color: var(--color-heading);
+  margin: 14px 0 8px;
+}
+
+.ab-sector-card p {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.ab-csi-note {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-heading);
+  background: var(--color-white);
+  border: var(--border);
+  border-left: 3px solid var(--color-accent);
+  border-radius: 8px;
+  padding: 13px 16px;
+  margin: 0 0 56px;
+}
+
+.ab-trade-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  align-items: center;
+  gap: 44px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 36px;
+}
+
+.ab-trade-feature h2 {
+  font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+  font-weight: var(--fw-extrabold);
+  line-height: 1.12;
+  color: var(--color-heading);
+  margin: 0 0 16px;
+}
+
+.ab-trade-feature p {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--color-text);
+  margin: 0 0 14px;
+}
+
+.ab-trade-feature p:last-child {
+  margin-bottom: 0;
+}
+
+.ab-trade-photo {
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--color-border);
+}
+
+/* ---- 06. Why Outsourced Makes Sense + Who We Work With ---- */
+.ab-two-lists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+.ab-list-col h2 {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: var(--fw-extrabold);
+  color: var(--color-on-dark);
+  margin: 0 0 22px;
+}
+
+.ab-dark-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ab-dark-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgb(255 255 255 / 0.03);
+  border: 1px solid var(--color-dark-border);
+  border-radius: 12px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--color-on-dark-muted);
+}
+
+.ab-dark-list strong {
+  color: var(--color-on-dark);
+}
+
+.ab-check-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-dark);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ---- 07. Two Ways to Work With Us + How to Get Started ---- */
+.ab-ways-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 56px;
+}
+
+.ab-way-card {
+  padding: 30px 28px;
+  border-radius: 18px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+}
+
+.ab-way-card.is-featured {
+  background: var(--color-hero-bg);
+  border-color: var(--color-accent);
+  color: var(--color-on-dark);
+}
+
+.ab-way-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.1em;
+  color: var(--color-accent-ink);
+  background: var(--color-accent-soft);
+  padding: 4px 10px;
+  border-radius: 5px;
+  margin-bottom: 14px;
+}
+
+.ab-way-card.is-featured .ab-way-tag {
+  background: var(--color-accent);
+  color: var(--color-on-dark);
+}
+
+.ab-way-card h3 {
+  font-size: 1.35rem;
+  font-weight: var(--fw-extrabold);
+  margin: 0 0 10px;
+}
+
+.ab-way-card.is-featured h3 {
+  color: var(--color-on-dark);
+}
+
+.ab-way-card p {
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.ab-way-card.is-featured p {
+  color: var(--color-on-dark-muted);
+}
+
+.ab-start-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+}
+
+.ab-start-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent);
+  border-radius: 14px;
+  padding: 24px 22px;
+}
+
+.ab-start-num {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-ink);
+  margin-bottom: 10px;
+}
+
+.ab-start-card h3 {
+  font-size: 1.12rem;
+  font-weight: var(--fw-extrabold);
+  color: var(--color-heading);
+  margin: 0 0 8px;
+}
+
+.ab-start-card p {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.ab-start-note {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* ---- 08. About FAQs ---- */
+.ab-faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  align-items: start;
+  gap: 48px;
+}
+
+.ab-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ab-faq-item {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color var(--dur-button) var(--ease-out);
+}
+
+.ab-faq-item.is-open {
+  border-color: var(--color-accent);
+}
+
+.ab-faq-q-wrap {
+  margin: 0;
+}
+
+.ab-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ab-faq-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: var(--fw-bold);
+  color: var(--color-accent-ink);
+}
+
+.ab-faq-q-text {
+  flex: 1;
+  font-size: 0.98rem;
+  font-weight: var(--fw-bold);
+  color: var(--color-heading);
+}
+
+.ab-faq-plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  color: var(--color-heading);
+  flex-shrink: 0;
+  transition:
+    transform 0.3s var(--ease-out),
+    background-color 0.3s var(--ease-out),
+    color 0.3s var(--ease-out);
+}
+
+.ab-faq-item.is-open .ab-faq-plus {
+  transform: rotate(45deg);
+  background: var(--color-accent);
+  color: var(--color-on-dark);
+}
+
+.ab-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s var(--ease-out);
+}
+
+.ab-faq-item.is-open .ab-faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.ab-faq-panel-inner {
+  overflow: hidden;
+}
+
+.ab-faq-panel-inner p {
+  padding: 0 20px 18px 48px;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--color-text);
+}
+
+/* ---- 09. Final CTA Banner ---- */
+.ab-final-cta-section {
+  background: var(--color-bg);
+  padding: 0 0 var(--section-space);
+}
+
+.ab-final-cta-banner {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-hero-bg);
+  color: var(--color-on-dark);
+  border: 1px solid var(--color-dark-border);
+  border-radius: 24px;
+  padding: 52px 48px;
+}
+
+.ab-final-cta-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+.ab-final-cta-copy {
+  max-width: 600px;
+}
+
+.ab-final-cta-copy h2 {
+  font-size: clamp(1.9rem, 3vw, 2.75rem);
+  font-weight: var(--fw-extrabold);
+  color: var(--color-on-dark);
+  margin: 14px 0 12px;
+}
+
+.ab-final-cta-copy p {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--color-on-dark-muted);
+  margin: 0;
+}
+
+.ab-final-links {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--color-dark-border);
+}
+
+.ab-final-links a {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.06em;
+  color: var(--color-on-dark-muted);
+  text-decoration: none;
+}
+
+.ab-final-links a:hover {
+  color: var(--color-accent);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1024px) {
+  .ab-hero-grid,
+  .ab-trade-feature,
+  .ab-honesty-box,
+  .ab-two-lists,
+  .ab-faq-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .ab-pipeline-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ab-stand-grid,
+  .ab-sectors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .ab-dual-grid,
+  .ab-ways-grid,
+  .ab-start-grid,
+  .ab-pipeline-grid,
+  .ab-stand-grid,
+  .ab-sectors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ab-final-cta-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ab-final-cta-banner {
+    padding: 34px 22px;
+    border-radius: 18px;
+  }
+
+  .ab-trade-feature,
+  .ab-honesty-box,
+  .ab-dual-card {
+    padding: 24px 20px;
+  }
+}
