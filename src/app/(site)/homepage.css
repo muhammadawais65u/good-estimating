@@ -1391,7 +1391,16 @@
 .services-img-layer {
   position: absolute;
   inset: 0;
+  opacity: 0;
+  z-index: 1;
+  backface-visibility: hidden;
   will-change: clip-path;
+  transition: opacity 0.28s var(--ease-out);
+}
+
+.services-img-layer.is-active {
+  opacity: 1;
+  z-index: 2;
 }
 
 .services-stage-img {

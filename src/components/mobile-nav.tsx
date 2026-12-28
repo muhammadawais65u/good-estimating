@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { Menu } from "lucide-react";
-import { navigation } from "@/content/navigation";
+import { navigation, serviceDropdownItems } from "@/content/navigation";
 import { business, sampleHref } from "@/content/business";
 
 export function MobileNav() {
@@ -35,6 +35,14 @@ export function MobileNav() {
             {item.label}
           </Link>
         ))}
+        <div className="mobile-nav-sub">
+          <span className="mobile-nav-sub-title">Estimating Services</span>
+          {serviceDropdownItems.map((svc) => (
+            <Link key={svc.href} href={svc.href}>
+              {svc.label}
+            </Link>
+          ))}
+        </div>
         <Link href="/mechanical-estimating-services/">
           Mechanical estimating
         </Link>

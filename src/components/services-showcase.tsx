@@ -61,6 +61,7 @@ export function ServicesShowcase() {
         layerRefs.current.forEach((layer, idx) => {
           if (!layer) return;
           gsap.set(layer, {
+            opacity: 1,
             clipPath:
               idx === 0 ? "inset(0% 0% 0% 0%)" : "inset(0% 0% 100% 0%)",
             zIndex: idx + 1,
@@ -162,25 +163,28 @@ export function ServicesShowcase() {
         };
       });
 
-      // Tablet/Mobile (<= 960px): lightweight active highlight on scroll
-      mm.add("(max-width: 960px)", () => {
-        const triggers: ScrollTrigger[] = [];
-        cardRefs.current.forEach((card, idx) => {
-          if (!card) return;
-          triggers.push(
-            ScrollTrigger.create({
-              trigger: card,
-              start: "top 68%",
-              end: "bottom 32%",
-              onEnter: () => setActiveIndex(idx),
-              onEnterBack: () => setActiveIndex(idx),
-            }),
-          );
-        });
-        return () => {
-          triggers.forEach((t) => t.kill());
-        };
-      });
+      // Desktop reduced-motion OR Tablet/Mobile (<= 960px): clean instant active highlight on scroll
+      mm.add(
+        "(max-width: 960px), ((min-width: 961px) and (prefers-reduced-motion: reduce))",
+        () => {
+          const triggers: ScrollTrigger[] = [];
+          cardRefs.current.forEach((card, idx) => {
+            if (!card) return;
+            triggers.push(
+              ScrollTrigger.create({
+                trigger: card,
+                start: "top 64%",
+                end: "bottom 36%",
+                onEnter: () => setActiveIndex(idx),
+                onEnterBack: () => setActiveIndex(idx),
+              }),
+            );
+          });
+          return () => {
+            triggers.forEach((t) => t.kill());
+          };
+        },
+      );
 
       return () => mm.revert();
     },
@@ -285,6 +289,9 @@ export function ServicesShowcase() {
                       src={svc.image}
                       alt={svc.alt}
                       fill
+                      loading="eager"
+                      decoding="async"
+                      quality={75}
                       sizes="(max-width: 960px) 100vw, 48vw"
                       className="services-stage-img"
                       priority={idx === 0}
