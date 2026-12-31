@@ -15,6 +15,8 @@ export const pages = [
   "/",
   "/services/",
   "/services/construction-bid-estimating-services/",
+  "/services/concrete-estimating-services/",
+  "/trades/",
   "/mechanical-estimating-services/",
   "/about/",
   "/contact/",

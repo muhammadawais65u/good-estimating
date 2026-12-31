@@ -620,16 +620,6 @@ export default function ConstructionBidEstimatingPage() {
                 <span>{business.email}</span>
               </a>
             </div>
-
-            <nav className="sv2-reach-links" aria-label="Related services">
-              <Link href="/services/#quantity-material-takeoffs">
-                Quantity &amp; Material Takeoffs ↗
-              </Link>
-              <Link href="/services/#bid-management-support">
-                Bid Management Support ↗
-              </Link>
-              <Link href="/services/#mep-estimating">MEP Estimating ↗</Link>
-            </nav>
           </div>
 
           <ServicesQuoteForm

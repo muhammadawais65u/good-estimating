@@ -78,7 +78,7 @@ const SITUATION_ROWS = [
   {
     situation: "I only need my own trade",
     startHere: "Trades page",
-    href: "/#trades",
+    href: "/trades/",
   },
 ] as const;
 
@@ -314,10 +314,10 @@ export default function ServicesPage() {
             <div className="ab-hero-photo-frame">
               <div className="ab-hero-photo-inner img-zoom">
                 <Image
-                  src="/images/service-01-takeoffs.jpg"
+                  src="/images/services-hero.jpg"
                   alt="Construction drawings with color-coded takeoff markups by trade"
                   width={900}
-                  height={820}
+                  height={675}
                   priority
                   quality={80}
                   sizes="(max-width: 1024px) 92vw, 460px"
@@ -424,7 +424,7 @@ export default function ServicesPage() {
             </p>
             <div className="sv2-acts">
               <MagneticButton fill="dark">
-                <Link className="sv2-btn" href="/#trades">
+                <Link className="sv2-btn" href="/trades/">
                   <span>See All 12 Trades</span>
                   <span className="sv2-btn-circle" aria-hidden="true">
                     <ArrowUpRight size={17} strokeWidth={2.4} />
@@ -575,11 +575,6 @@ export default function ServicesPage() {
                 <span>{business.email}</span>
               </a>
             </div>
-
-            <nav className="sv2-reach-links" aria-label="Related pages">
-              <Link href="/#trades">Trades (main page) ↗</Link>
-              <Link href="/about/">About Us ↗</Link>
-            </nav>
           </div>
 
           <ServicesQuoteForm />

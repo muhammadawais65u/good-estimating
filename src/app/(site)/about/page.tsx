@@ -680,16 +680,6 @@ export default function AboutPage() {
                 </Link>
               </MagneticButton>
             </div>
-
-            <nav className="ab-final-links" aria-label="Related service links">
-              <Link href="/services/">Services (main page) ↗</Link>
-              <Link href="/services/construction-bid-estimating-services/">
-                Construction Bid Estimating ↗
-              </Link>
-              <Link href="/services/#quantity-material-takeoffs">
-                Quantity &amp; Material Takeoffs ↗
-              </Link>
-            </nav>
           </div>
         </div>
       </section>
