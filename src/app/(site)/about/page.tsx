@@ -20,17 +20,19 @@ import {
   MagneticButton,
   Reveal,
   ScrollFillText,
+  TextReveal,
 } from "@/components/animation";
 import {
   AboutCheckPipeline,
   AboutFaqAccordion,
 } from "@/components/about-interactive";
 import {
-  HowItWorksBand,
-  type HowItWorksItem,
-} from "@/components/how-it-works-band";
+  ProcessWorkflow,
+  type WorkflowStep,
+} from "@/components/process-workflow";
 import { business } from "@/content/business";
 import "./about.css";
+import "./about-editorial.css";
 
 export const metadata: Metadata = {
   title: "Construction Estimating Company | About Good Estimating",
@@ -96,48 +98,57 @@ const PRINCIPLES = [
 
 const SECTORS = [
   {
+    num: "01",
     title: "Residential",
     description:
-      "Custom homes, townhomes, apartments, renovations, and additions.",
+      "custom homes, townhomes, apartments, renovations, and additions",
     icon: Home,
   },
   {
+    num: "02",
     title: "Commercial",
-    description: "Offices, retail, restaurants, hotels, and medical space.",
+    description: "offices, retail, restaurants, hotels, and medical space",
     icon: Building,
   },
   {
+    num: "03",
     title: "Industrial",
     description:
-      "Warehouses, cold storage, manufacturing plants, and data centers.",
+      "warehouses, cold storage, manufacturing plants, and data centers",
     icon: Factory,
   },
   {
+    num: "04",
     title: "Civil and institutional",
     description:
-      "Site development, schools, hospitals, and government buildings.",
+      "site development, schools, hospitals, and government buildings",
     icon: Landmark,
   },
 ] as const;
 
 const OUTSOURCE_REASONS = [
   {
+    num: "01",
     lead: "You bid more often.",
     text: "Measuring no longer limits how many jobs you can chase.",
   },
   {
+    num: "02",
     lead: "Your cost follows your workload.",
     text: "You pay for estimates when you need them, not for a salary in slow months.",
   },
   {
+    num: "03",
     lead: "You get every trade.",
     text: "One contact covers all CSI divisions, including the ones you rarely price.",
   },
   {
+    num: "04",
     lead: "You skip the software bill.",
     text: "Takeoff tools and cost data are part of the service.",
   },
   {
+    num: "05",
     lead: "You get a second opinion.",
     text: "An outside set of eyes can catch what a familiar one reads past.",
   },
@@ -166,32 +177,39 @@ const WORK_WITH = [
   },
 ] as const;
 
-const START_STEPS: readonly HowItWorksItem[] = [
+const START_STEPS: readonly WorkflowStep[] = [
   {
-    icon: "upload",
+    num: "01",
+    tag: "STEP 01",
     title: "Send your plans",
     description:
       "PDF, DWG, and DXF files all work, or you can share a Dropbox or Google Drive link.",
+    metric: "PDF · DWG · DXF · CLOUD LINK",
+    percent: 33,
+    icon: "upload",
+    bars: [92, 34, 20],
   },
   {
-    icon: "quote",
+    num: "02",
+    tag: "STEP 02",
     title: "Get a fixed quote",
     description:
       "We review the scope and reply with a price and a delivery date.",
+    metric: "FIXED PRICE · DELIVERY DATE",
+    percent: 67,
+    icon: "review",
+    bars: [95, 88, 42],
   },
   {
-    icon: "deliver",
+    num: "03",
+    tag: "STEP 03",
     title: "Approve, and we start",
     description:
       "Our estimators do the measuring and pricing. Most estimates are delivered in 24 to 48 hours, and larger projects may take longer.",
-  },
-  {
-    icon: "graph",
-    title: "Interactive workflow graph",
-    description:
-      "Want to see each stage visually from intake to final QA delivery?",
-    linkLabel: "Explore the live step graph",
-    linkHref: "/#process",
+    metric: "24–48 HRS · 2ND-ESTIMATOR QA",
+    percent: 100,
+    icon: "deliver",
+    bars: [100, 96, 100],
   },
 ];
 
@@ -213,29 +231,35 @@ const ABOUT_FAQS = [
 export default function AboutPage() {
   return (
     <div className="about-page">
-      {/* 01. Dark Architectural Hero */}
-      <section className="ab-hero">
+      {/* 01. Split Editorial Manifesto Hero */}
+      <section className="abt-hero">
         <div className="ab-grid-bg" aria-hidden="true" />
         <div className="ab-hero-glow" aria-hidden="true" />
 
         <div className="ab-container">
           <Breadcrumbs label="About Us" path="/about/" />
 
-          <div className="ab-hero-grid">
+          <div className="abt-hero-grid">
             <div>
               <div className="ab-eyebrow-row">
                 <span className="ab-pill-dark">ABOUT US</span>
                 <span className="ab-index-dark">NATIONWIDE · ALL 50 STATES</span>
               </div>
 
-              <h1 className="ab-hero-title">
-                About Good Estimating:{" "}
+              <TextReveal
+                as="h1"
+                variant="lines"
+                scroll={false}
+                delay={0.1}
+                className="abt-hero-title"
+              >
+                About Good Estimating –{" "}
                 <span className="ab-accent">
-                  A U.S. Construction Estimating Company
+                  Construction Estimating Experts
                 </span>
-              </h1>
+              </TextReveal>
 
-              <p className="ab-hero-lead">
+              <p className="abt-hero-lead">
                 Good Estimating is a construction estimating company that
                 prepares quantity takeoffs and cost estimates for contractors,
                 subcontractors, and developers across the United States. You
@@ -243,7 +267,7 @@ export default function AboutPage() {
                 you an estimate you can open, audit, and bid from.
               </p>
 
-              <div className="ab-hero-actions">
+              <div className="abt-hero-actions">
                 <MagneticButton fill="dark">
                   <Link className="ab-cta-primary" href="/get-a-quote/">
                     <span>Get My Free Quote</span>
@@ -253,28 +277,41 @@ export default function AboutPage() {
                   </Link>
                 </MagneticButton>
 
-                <Link className="ab-cta-secondary" href="/#services">
+                <Link className="ab-cta-secondary" href="/services/">
                   <span>See Our Services</span>
                   <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
                 </Link>
               </div>
             </div>
 
-            <div className="ab-hero-photo-frame">
-              <div className="ab-hero-photo-inner img-zoom">
-                <Image
-                  src="/images/about-blueprints.jpg"
-                  alt="Construction estimators reviewing a marked-up building plan"
-                  width={900}
-                  height={1125}
-                  priority
-                  quality={78}
-                  sizes="(max-width: 1024px) 92vw, 420px"
-                  className="ab-cover-img"
-                />
-                <div className="ab-photo-tag">
-                  <span>CSI DIV 01–48</span>
-                  <span>2ND-ESTIMATOR QA</span>
+            <div className="abt-hero-visual">
+              <div className="abt-photo-shell">
+                <div className="abt-photo-inner img-zoom">
+                  <Image
+                    src="/images/about-blueprints.jpg"
+                    alt="Construction estimators reviewing a marked-up building plan"
+                    width={900}
+                    height={1125}
+                    priority
+                    quality={78}
+                    sizes="(max-width: 1024px) 92vw, 420px"
+                    className="ab-cover-img"
+                  />
+                </div>
+              </div>
+
+              <div className="abt-dossier-card" aria-label="Company highlights">
+                <div className="abt-dossier-stat">
+                  <span className="abt-dossier-val">50 States</span>
+                  <span className="abt-dossier-lbl">U.S. Coverage</span>
+                </div>
+                <div className="abt-dossier-stat">
+                  <span className="abt-dossier-val">2nd QA</span>
+                  <span className="abt-dossier-lbl">Dual Review</span>
+                </div>
+                <div className="abt-dossier-stat">
+                  <span className="abt-dossier-val">24–48h</span>
+                  <span className="abt-dossier-lbl">Turnaround</span>
                 </div>
               </div>
             </div>
@@ -282,15 +319,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 02. Outsourced Company + Why Contractors Come to Us */}
-      <section className="ab-light-band">
+      {/* 02. Editorial Story Spread: Outsourced Company + Why Contractors Come to Us */}
+      <section className="abt-story-band">
         <div className="ab-container">
-          <Reveal variant="card" staggerChildren className="ab-dual-grid">
-            <article className="ab-dual-card">
+          <div className="abt-story-spread">
+            <Reveal variant="fade-up" className="abt-story-left">
               <div className="ab-eyebrow-row">
                 <span className="ab-pill-light">ALL 50 STATES</span>
               </div>
-              <h2>An outsourced construction estimating company</h2>
+              <ScrollFillText as="h2">
+                An outsourced construction estimating company
+              </ScrollFillText>
               <p>
                 We provide outsourced construction estimating for residential,
                 commercial, industrial, and civil projects, working remotely
@@ -303,13 +342,16 @@ export default function AboutPage() {
                 drawings and specs into quantities and prices you can rely on,
                 by the date you need them.
               </p>
-            </article>
+            </Reveal>
 
-            <article className="ab-dual-card is-dark">
+            <Reveal variant="fade-up" delay={0.08} className="abt-story-right">
+              <div className="ab-grid-bg" aria-hidden="true" />
               <div className="ab-eyebrow-row">
                 <span className="ab-pill-dark">WHY CONTRACTORS SWITCH</span>
               </div>
-              <h2>Why contractors come to us</h2>
+              <TextReveal as="h2" variant="lines">
+                Why contractors come to us
+              </TextReveal>
               <p>
                 Estimating decides whether a job makes money, and it usually
                 gets done at night, after the crew has gone home. Plans arrive
@@ -323,54 +365,62 @@ export default function AboutPage() {
                 desk, so you can bid the work you want and spend your time on
                 suppliers, subs, and clients.
               </p>
-            </article>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 03. What We Stand For */}
-      <section className="ab-light-band is-ruled">
-        <div className="ab-container">
-          <div className="ab-eyebrow-row">
-            <span className="ab-pill-light">OUR PRINCIPLES</span>
-            <span className="ab-index-light">03 / STANDARDS</span>
+            </Reveal>
           </div>
-          <ScrollFillText as="h2" className="ab-h2-light">
-            What we <span data-accent className="ab-accent">stand for</span>
-          </ScrollFillText>
-
-          <Reveal variant="card" staggerChildren className="ab-stand-grid">
-            {PRINCIPLES.map((item) => {
-              const Icon = item.icon;
-              return (
-                <article key={item.num} className="ab-stand-card">
-                  <div className="ab-stand-top">
-                    <span className="ab-icon-light" aria-hidden="true">
-                      <Icon size={20} strokeWidth={2} />
-                    </span>
-                    <span className="ab-stand-num">{item.num}</span>
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </article>
-              );
-            })}
-          </Reveal>
         </div>
       </section>
 
-      {/* 04. Interactive 5-Step Estimate Check + What We Won't Promise You */}
+      {/* 03. What We Stand For — Sticky Left + Ruled Manifesto Ledger */}
+      <section className="abt-stand-band">
+        <div className="ab-container">
+          <div className="abt-stand-layout">
+            <div className="abt-stand-sticky">
+              <div className="ab-eyebrow-row">
+                <span className="ab-pill-light">OUR STANDARDS</span>
+                <span className="ab-index-light">01 — 05</span>
+              </div>
+              <ScrollFillText as="h2" className="ab-h2-light">
+                What we <span data-accent className="ab-accent">stand for</span>
+              </ScrollFillText>
+              <p className="abt-stand-note">
+                Five rules every takeoff and cost estimate follows before it
+                leaves our desk.
+              </p>
+            </div>
+
+            <div className="abt-ledger">
+              {PRINCIPLES.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <article key={item.num} className="abt-ledger-row">
+                    <span className="abt-ledger-num">{item.num}</span>
+                    <span className="abt-ledger-icon" aria-hidden="true">
+                      <Icon size={18} strokeWidth={2} />
+                    </span>
+                    <div className="abt-ledger-body">
+                      <h3>{item.title}</h3>
+                      <p>{item.description}</p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 04. Interactive 5-Step Inspection Console + What We Won't Promise You */}
       <section className="ab-dark-band">
         <div className="ab-grid-bg" aria-hidden="true" />
         <div className="ab-container">
           <div className="ab-eyebrow-row">
             <span className="ab-pill-dark">QUALITY VERIFICATION</span>
-            <span className="ab-index-dark">04 / 5-STEP CHECK</span>
+            <span className="ab-index-dark">5-STEP CHECK</span>
           </div>
-          <h2 className="ab-h2-dark">
+          <TextReveal as="h2" variant="lines" className="ab-h2-dark">
             How an estimate gets checked{" "}
             <span className="ab-accent">before you see it</span>
-          </h2>
+          </TextReveal>
           <p className="ab-sub-dark">
             Every project follows the same path, whether it&apos;s one trade or
             a full building.
@@ -378,12 +428,14 @@ export default function AboutPage() {
 
           <AboutCheckPipeline />
 
-          <div className="ab-honesty-box">
+          <div className="abt-honesty-bar">
             <div>
               <span className="ab-pill-dark">STRAIGHT TALK</span>
-              <h2>What we won&apos;t promise you</h2>
+              <TextReveal as="h2" variant="lines">
+                What we won&apos;t promise you
+              </TextReveal>
             </div>
-            <div className="ab-honesty-copy">
+            <div className="abt-honesty-copy">
               <p>
                 You&apos;ll see estimating companies advertise a 95% win rate or
                 100% accuracy. We don&apos;t. Nobody outside your office
@@ -406,38 +458,59 @@ export default function AboutPage() {
         <div className="ab-container">
           <div className="ab-eyebrow-row">
             <span className="ab-pill-light">PROJECT SECTORS</span>
-            <span className="ab-index-light">05 / WHAT WE ESTIMATE</span>
+            <span className="ab-index-light">ALL CSI DIVISIONS</span>
           </div>
           <ScrollFillText as="h2" className="ab-h2-light">
             What we <span data-accent className="ab-accent">estimate</span>
           </ScrollFillText>
 
-          <Reveal variant="card" staggerChildren className="ab-sectors-grid">
+          <div className="abt-sector-strip">
             {SECTORS.map((sector) => {
               const Icon = sector.icon;
               return (
-                <article key={sector.title} className="ab-sector-card">
-                  <span className="ab-icon-light" aria-hidden="true">
-                    <Icon size={20} strokeWidth={2} />
-                  </span>
+                <article key={sector.title} className="abt-sector-cell">
+                  <div className="abt-sector-head">
+                    <span className="ab-icon-light" aria-hidden="true">
+                      <Icon size={19} strokeWidth={2} />
+                    </span>
+                    <span className="abt-sector-idx">{sector.num}</span>
+                  </div>
                   <h3>{sector.title}</h3>
                   <p>{sector.description}</p>
                 </article>
               );
             })}
-          </Reveal>
+          </div>
 
-          <p className="ab-csi-note">
+          <p className="abt-csi-strip">
             We cover every CSI division, from sitework to specialties. You can
             send us one trade or the whole project.
           </p>
 
-          <Reveal variant="fade-up" className="ab-trade-feature">
-            <div>
+          <Reveal variant="fade-up" className="abt-craft-split">
+            <div className="abt-craft-photo img-zoom">
+              <Image
+                src="/images/about-site.jpg"
+                alt="Commercial construction engineers reviewing building plans on site"
+                width={800}
+                height={600}
+                quality={78}
+                sizes="(max-width: 1024px) 92vw, 460px"
+                className="ab-cover-img"
+              />
+              <div className="abt-craft-badge">
+                <strong>TRADE MATCHING</strong> · MEP · STRUCTURAL · SITEWORK ·
+                FINISHES
+              </div>
+            </div>
+
+            <div className="abt-craft-copy">
               <div className="ab-eyebrow-row">
                 <span className="ab-pill-light">TRADE SPECIALISTS</span>
               </div>
-              <h2>Construction estimators who know the trade</h2>
+              <ScrollFillText as="h2">
+                Construction estimators who know the trade
+              </ScrollFillText>
               <p>
                 Pricing ductwork is a different job from pricing drywall.
                 That&apos;s why we match each project with construction
@@ -453,17 +526,6 @@ export default function AboutPage() {
                 tends to get missed.
               </p>
             </div>
-            <div className="ab-trade-photo img-zoom">
-              <Image
-                src="/images/about-site.jpg"
-                alt="Commercial construction engineers reviewing building plans on site"
-                width={800}
-                height={600}
-                quality={78}
-                sizes="(max-width: 1024px) 92vw, 420px"
-                className="ab-cover-img"
-              />
-            </div>
           </Reveal>
         </div>
       </section>
@@ -471,18 +533,18 @@ export default function AboutPage() {
       {/* 06. Why Outsourced Estimating Makes Sense + Who We Work With */}
       <section className="ab-dark-band">
         <div className="ab-grid-bg" aria-hidden="true" />
-        <div className="ab-container ab-two-lists">
-          <Reveal variant="fade-up" className="ab-list-col">
+        <div className="ab-container abt-dossier-grid">
+          <Reveal variant="fade-up" className="abt-dossier-col">
             <div className="ab-eyebrow-row">
               <span className="ab-pill-dark">THE ADVANTAGE</span>
             </div>
-            <h2>Why outsourced construction estimating makes sense</h2>
-            <ul className="ab-dark-list">
+            <TextReveal as="h2" variant="lines">
+              Why outsourced construction estimating makes sense
+            </TextReveal>
+            <ul className="abt-num-list">
               {OUTSOURCE_REASONS.map((item) => (
-                <li key={item.lead}>
-                  <span className="ab-check-dot" aria-hidden="true">
-                    <Check size={12} strokeWidth={3} />
-                  </span>
+                <li key={item.num}>
+                  <span className="abt-num-tag">{item.num}</span>
                   <span>
                     <strong>{item.lead}</strong> {item.text}
                   </span>
@@ -491,15 +553,17 @@ export default function AboutPage() {
             </ul>
           </Reveal>
 
-          <Reveal variant="fade-up" delay={0.08} className="ab-list-col">
+          <Reveal variant="fade-up" delay={0.08} className="abt-dossier-col">
             <div className="ab-eyebrow-row">
               <span className="ab-pill-dark">CLIENTS</span>
             </div>
-            <h2>Who we work with</h2>
-            <ul className="ab-dark-list">
+            <TextReveal as="h2" variant="lines">
+              Who we work with
+            </TextReveal>
+            <ul className="abt-role-list">
               {WORK_WITH.map((item) => (
                 <li key={item.lead}>
-                  <span className="ab-check-dot" aria-hidden="true">
+                  <span className="abt-role-dot" aria-hidden="true">
                     <Check size={12} strokeWidth={3} />
                   </span>
                   <span>
@@ -512,60 +576,73 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 07. Two Ways to Work With Us + How to Get Started */}
+      {/* 07. Two Ways to Work With Us */}
       <section className="ab-light-band">
         <div className="ab-container">
           <div className="ab-eyebrow-row">
             <span className="ab-pill-light">ENGAGEMENT OPTIONS</span>
-            <span className="ab-index-light">07 / FLEXIBLE PLANS</span>
+            <span className="ab-index-light">FLEXIBLE PLANS</span>
           </div>
           <ScrollFillText as="h2" className="ab-h2-light">
             Two ways to{" "}
             <span data-accent className="ab-accent">work with us</span>
           </ScrollFillText>
 
-          <Reveal variant="card" staggerChildren className="ab-ways-grid">
-            <article className="ab-way-card">
-              <span className="ab-way-tag">ON-DEMAND</span>
-              <h3>Pay per project</h3>
-              <p>
-                Send plans when you need help. You get a fixed price each time,
-                with no subscription and no minimums.
-              </p>
+          <div className="abt-ways-split">
+            <article className="abt-way-panel">
+              <div>
+                <span className="abt-way-kicker">ON-DEMAND</span>
+                <h3>Pay per project</h3>
+                <p>
+                  Send plans when you need help. You get a fixed price each
+                  time, with no subscription and no minimums.
+                </p>
+              </div>
             </article>
 
-            <article className="ab-way-card is-featured">
-              <span className="ab-way-tag">DEDICATED ESTIMATOR</span>
-              <h3>Monthly plan</h3>
-              <p>
-                If you bid often, a dedicated estimator handles an agreed number
-                of projects each month and gets to know how your company works.
-              </p>
+            <article className="abt-way-panel is-dark">
+              <div>
+                <span className="abt-way-kicker">DEDICATED ESTIMATOR</span>
+                <h3>Monthly plan</h3>
+                <p>
+                  If you bid often, a dedicated estimator handles an agreed
+                  number of projects each month and gets to know how your
+                  company works.
+                </p>
+              </div>
             </article>
-          </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* 07b. How to get started (Editorial 2x2 Dark Band + Homepage Graph Link) */}
-      <HowItWorksBand
+      {/* 08. How to Get Started (Same Pinned Interactive Workflow Graph as Homepage) */}
+      <ProcessWorkflow
+        id="how-to-get-started"
         eyebrow="GETTING STARTED"
-        heading="How to get started"
-        intro="A straightforward path from sending your plans to receiving audited, bid-ready numbers."
-        items={START_STEPS}
+        indexLabel="08 / HOW TO GET STARTED"
+        heading="How to"
+        accentText="get started"
+        lead="Send your plans, approve a fixed quote, and receive audited numbers by the date you need them."
+        ctaLabel="Get My Free Quote"
+        ctaHref="/get-a-quote/"
+        steps={START_STEPS}
+        barLabels={["PLANS", "QUOTE", "DELIVERY"]}
         footnote="No long-term contract, and no obligation to accept the quote."
       />
 
-      {/* 08. Questions About Working With Us */}
+      {/* 09. Questions About Working With Us */}
       <section className="ab-light-band is-ruled">
         <div className="ab-container ab-faq-grid">
           <div>
             <div className="ab-eyebrow-row">
               <span className="ab-pill-light">ABOUT FAQS</span>
             </div>
-            <h2 className="ab-h2-light">
+            <ScrollFillText as="h2" className="ab-h2-light">
               Questions about{" "}
-              <span className="ab-accent">working with us</span>
-            </h2>
+              <span data-accent className="ab-accent">
+                working with us
+              </span>
+            </ScrollFillText>
             <p className="ab-sub-light">
               Straight answers on how our estimating team works alongside your
               office.
@@ -575,7 +652,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 09. Final CTA Banner */}
+      {/* 10. Final CTA Banner */}
       <section className="ab-final-cta-section">
         <div className="ab-container">
           <div className="ab-final-cta-banner">
@@ -585,7 +662,9 @@ export default function AboutPage() {
             <div className="ab-final-cta-inner">
               <div className="ab-final-cta-copy">
                 <span className="ab-pill-dark">READY WHEN YOU ARE</span>
-                <h2>Have plans on your desk right now?</h2>
+                <TextReveal as="h2" variant="lines">
+                  Have plans on your desk right now?
+                </TextReveal>
                 <p>
                   Send them over. We&apos;ll review the scope and reply with a
                   fixed price and a delivery date. No obligation.
@@ -601,16 +680,6 @@ export default function AboutPage() {
                 </Link>
               </MagneticButton>
             </div>
-
-            <nav className="ab-final-links" aria-label="Related service links">
-              <Link href="/#services">Services (main page) ↗</Link>
-              <Link href="/mechanical-estimating-services/">
-                Mechanical &amp; Bid Estimating ↗
-              </Link>
-              <Link href="/#deliverables">
-                Quantity &amp; Material Takeoffs ↗
-              </Link>
-            </nav>
           </div>
         </div>
       </section>

@@ -31,11 +31,50 @@ export function JsonLd({ value }: { value: Record<string, unknown> }) {
     />
   );
 }
-export function Breadcrumbs({ label, path }: { label: string; path: string }) {
+export function Breadcrumbs({
+  label,
+  path,
+  parent,
+}: {
+  label: string;
+  path: string;
+  parent?: { label: string; path: string };
+}) {
+  const items = [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: business.url + "/",
+    },
+    ...(parent
+      ? [
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: parent.label,
+            item: business.url + parent.path,
+          },
+        ]
+      : []),
+    {
+      "@type": "ListItem",
+      position: parent ? 3 : 2,
+      name: label,
+      item: business.url + path,
+    },
+  ];
+
   return (
     <>
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link href="/">Home</Link>
+        {parent && (
+          <>
+            <span aria-hidden="true">/</span>
+            <Link href={parent.path}>{parent.label}</Link>
+          </>
+        )}
         <span aria-hidden="true">/</span>
         <span aria-current="page">{label}</span>
       </nav>
@@ -43,20 +82,7 @@ export function Breadcrumbs({ label, path }: { label: string; path: string }) {
         value={{
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Home",
-              item: business.url + "/",
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: label,
-              item: business.url + path,
-            },
-          ],
+          itemListElement: items,
         }}
       />
     </>

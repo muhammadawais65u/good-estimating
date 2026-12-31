@@ -13,7 +13,7 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/animation/gsap";
 import { MOTION_OK_QUERY } from "@/lib/animation/config";
 import { MagneticButton } from "@/components/animation";
 
-interface WorkflowStep {
+export interface WorkflowStep {
   num: string;
   tag: string;
   title: string;
@@ -21,10 +21,24 @@ interface WorkflowStep {
   metric: string;
   percent: number;
   icon: "upload" | "review" | "calc" | "deliver";
-  bars: readonly [number, number, number, number];
+  bars: readonly number[];
 }
 
-const WORKFLOW_STEPS: readonly WorkflowStep[] = [
+export interface ProcessWorkflowProps {
+  id?: string;
+  eyebrow?: string;
+  indexLabel?: string;
+  heading?: string;
+  accentText?: string;
+  lead?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  steps?: readonly WorkflowStep[];
+  barLabels?: readonly string[];
+  footnote?: string;
+}
+
+const DEFAULT_WORKFLOW_STEPS: readonly WorkflowStep[] = [
   {
     num: "01",
     tag: "STEP 01",
@@ -71,8 +85,43 @@ const WORKFLOW_STEPS: readonly WorkflowStep[] = [
   },
 ];
 
-const TOTAL = WORKFLOW_STEPS.length;
-const STEPS = TOTAL - 1;
+const DEFAULT_BAR_LABELS_5 = [
+  "UPLOAD",
+  "QUOTE",
+  "MEASURE",
+  "QA CHECK",
+  "DELIVER",
+] as const;
+const DEFAULT_BAR_LABELS_4 = ["INTAKE", "REVIEW", "TAKEOFF", "DELIVERY"] as const;
+const DEFAULT_BAR_LABELS_3 = ["PLANS", "QUOTE", "DELIVERY"] as const;
+
+const NODES_5 = [
+  { cx: 40, cy: 136, label: "01" },
+  { cx: 125, cy: 112, label: "02" },
+  { cx: 210, cy: 86, label: "03" },
+  { cx: 295, cy: 60, label: "04" },
+  { cx: 380, cy: 34, label: "05" },
+] as const;
+
+const NODES_4 = [
+  { cx: 48, cy: 134, label: "01" },
+  { cx: 162, cy: 98, label: "02" },
+  { cx: 276, cy: 64, label: "03" },
+  { cx: 372, cy: 34, label: "04" },
+] as const;
+
+const NODES_3 = [
+  { cx: 56, cy: 134, label: "01" },
+  { cx: 210, cy: 86, label: "02" },
+  { cx: 364, cy: 34, label: "03" },
+] as const;
+
+const PATH_5 =
+  "M 40 136 C 82 136, 92 112, 125 112 C 160 112, 175 86, 210 86 C 245 86, 260 60, 295 60 C 330 60, 348 34, 380 34";
+const PATH_4 =
+  "M 48 134 C 102 134, 114 98, 162 98 C 212 98, 224 64, 276 64 C 324 64, 336 34, 372 34";
+const PATH_3 =
+  "M 56 134 C 122 134, 144 86, 210 86 C 276 86, 298 34, 364 34";
 
 function StepIcon({ name }: { name: WorkflowStep["icon"] }) {
   switch (name) {
@@ -87,7 +136,19 @@ function StepIcon({ name }: { name: WorkflowStep["icon"] }) {
   }
 }
 
-export function ProcessWorkflow() {
+export function ProcessWorkflow({
+  id = "process",
+  eyebrow = "STRUCTURED WORKFLOW",
+  indexLabel = "07 / HOW IT WORKS",
+  heading = "Our Construction",
+  accentText = "Estimating Process",
+  lead = "We follow a structured process to organize project information and prepare estimating deliverables.",
+  ctaLabel = "Get an Estimate",
+  ctaHref = "/get-a-quote/",
+  steps = DEFAULT_WORKFLOW_STEPS,
+  barLabels,
+  footnote,
+}: ProcessWorkflowProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const pinStageRef = useRef<HTMLDivElement>(null);
   const railFillRef = useRef<HTMLDivElement>(null);
@@ -95,6 +156,20 @@ export function ProcessWorkflow() {
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
   const pinTriggerRef = useRef<ScrollTrigger | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+
+  const total = steps.length;
+  const maxStepIdx = total - 1;
+  const isThree = total === 3;
+  const isFive = total === 5;
+  const graphPath = isFive ? PATH_5 : isThree ? PATH_3 : PATH_4;
+  const graphNodes = isFive ? NODES_5 : isThree ? NODES_3 : NODES_4;
+  const resolvedBarLabels =
+    barLabels ??
+    (isFive
+      ? DEFAULT_BAR_LABELS_5
+      : isThree
+        ? DEFAULT_BAR_LABELS_3
+        : DEFAULT_BAR_LABELS_4);
 
   useGSAP(
     () => {
@@ -106,21 +181,22 @@ export function ProcessWorkflow() {
 
       const mm = gsap.matchMedia();
 
-      // Desktop (>= 961px) + motion allowed: pin .proc-split (below header) so graph + all 4 steps stay fully visible
+      // Desktop (>= 961px) + motion allowed: pin .proc-split (below header) so graph + all steps stay fully visible
       mm.add(`(min-width: 961px) and ${MOTION_OK_QUERY}`, () => {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: pinStage,
             start: "top 90px",
-            end: () => `+=${Math.round(window.innerHeight * 1.45)}`,
+            end: () =>
+              `+=${Math.round(window.innerHeight * (isFive ? 1.7 : isThree ? 1.15 : 1.45))}`,
             pin: true,
             scrub: 0.6,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               const nextIdx = Math.min(
-                STEPS,
-                Math.max(0, Math.floor(self.progress * TOTAL)),
+                maxStepIdx,
+                Math.max(0, Math.floor(self.progress * total)),
               );
               setActiveIndex((prev) => (prev === nextIdx ? prev : nextIdx));
             },
@@ -132,7 +208,7 @@ export function ProcessWorkflow() {
         if (railFill) {
           tl.fromTo(
             railFill,
-            { scaleY: 0.25 },
+            { scaleY: 1 / total },
             { scaleY: 1, ease: "none", duration: 1 },
             0,
           );
@@ -180,16 +256,16 @@ export function ProcessWorkflow() {
 
       return () => mm.revert();
     },
-    { scope: sectionRef },
+    { scope: sectionRef, dependencies: [total, isThree, maxStepIdx] },
   );
 
-  const activeStep = WORKFLOW_STEPS[activeIndex] ?? WORKFLOW_STEPS[0];
+  const activeStep = steps[activeIndex] ?? steps[0];
 
   function jumpToStep(idx: number) {
     setActiveIndex(idx);
     const st = pinTriggerRef.current;
     if (st) {
-      const targetProgress = Math.min(0.98, (idx + 0.15) / TOTAL);
+      const targetProgress = Math.min(0.98, (idx + 0.15) / total);
       const targetY = st.start + targetProgress * (st.end - st.start);
       window.scrollTo({ top: targetY, behavior: "smooth" });
       return;
@@ -203,9 +279,9 @@ export function ProcessWorkflow() {
   return (
     <section
       ref={sectionRef}
-      id="process"
+      id={id}
       className="proc-section"
-      aria-labelledby="proc-heading"
+      aria-labelledby={`${id}-heading`}
     >
       <div className="proc-grid-bg" aria-hidden="true" />
 
@@ -214,24 +290,23 @@ export function ProcessWorkflow() {
         <div className="proc-header">
           <div className="proc-header-left">
             <div className="proc-eyebrow-row">
-              <span className="wws-pill-badge">STRUCTURED WORKFLOW</span>
-              <span className="wws-section-index">07 / HOW IT WORKS</span>
+              <span className="proc-pill-badge">{eyebrow}</span>
+              {indexLabel && (
+                <span className="proc-section-index">{indexLabel}</span>
+              )}
             </div>
-            <h2 id="proc-heading" className="proc-heading">
-              Our Construction{" "}
-              <span className="proc-accent">Estimating Process</span>
+            <h2 id={`${id}-heading`} className="proc-heading">
+              {heading}{" "}
+              {accentText && <span className="proc-accent">{accentText}</span>}
             </h2>
-            <p className="proc-lead">
-              We follow a structured process to organize project information and
-              prepare estimating deliverables.
-            </p>
+            {lead && <p className="proc-lead">{lead}</p>}
           </div>
 
           <div className="proc-header-cta">
             <MagneticButton fill="dark">
-              <Link className="hero-cta-primary" href="/get-a-quote/">
-                <span>Get an Estimate</span>
-                <span className="hero-cta-circle" aria-hidden="true">
+              <Link className="proc-cta-primary" href={ctaHref}>
+                <span>{ctaLabel}</span>
+                <span className="proc-cta-circle" aria-hidden="true">
                   <ArrowUpRight size={17} strokeWidth={2.4} />
                 </span>
               </Link>
@@ -239,14 +314,14 @@ export function ProcessWorkflow() {
           </div>
         </div>
 
-        {/* 2-Column Pinned Interactive Workflow: Left Animated Graph + Right 4 Steps */}
+        {/* 2-Column Pinned Interactive Workflow: Left Animated Graph + Right Steps */}
         <div ref={pinStageRef} className="proc-split">
           {/* Left Animated Workflow Graph Console */}
           <div className="proc-graph-col">
             <div className="proc-console">
               <div className="proc-console-top">
                 <div className="proc-console-status">
-                  <span className="services-live-dot" aria-hidden="true" />
+                  <span className="proc-live-dot" aria-hidden="true" />
                   <span>WORKFLOW GRAPH</span>
                 </div>
                 <span className="proc-console-pct">
@@ -265,7 +340,7 @@ export function ProcessWorkflow() {
                   </g>
 
                   <path
-                    d="M 48 134 C 102 134, 114 98, 162 98 C 212 98, 224 64, 276 64 C 324 64, 336 34, 372 34"
+                    d={graphPath}
                     stroke="#ffffff"
                     strokeOpacity="0.16"
                     strokeWidth="2.5"
@@ -274,18 +349,13 @@ export function ProcessWorkflow() {
 
                   <path
                     ref={graphLineRef}
-                    d="M 48 134 C 102 134, 114 98, 162 98 C 212 98, 224 64, 276 64 C 324 64, 336 34, 372 34"
+                    d={graphPath}
                     stroke="#ff641e"
                     strokeWidth="3"
                     strokeLinecap="round"
                   />
 
-                  {[
-                    { cx: 48, cy: 134, label: "01" },
-                    { cx: 162, cy: 98, label: "02" },
-                    { cx: 276, cy: 64, label: "03" },
-                    { cx: 372, cy: 34, label: "04" },
-                  ].map((node, i) => {
+                  {graphNodes.map((node, i) => {
                     const reached = i <= activeIndex;
                     const current = i === activeIndex;
                     return (
@@ -325,15 +395,21 @@ export function ProcessWorkflow() {
               </div>
 
               {/* Dynamic Live Stage Telemetry Bars */}
-              <div className="proc-stage-bars" aria-hidden="true">
-                {["INTAKE", "REVIEW", "TAKEOFF", "DELIVERY"].map((lbl, i) => (
+              <div
+                className="proc-stage-bars"
+                style={{
+                  gridTemplateColumns: `repeat(${resolvedBarLabels.length}, 1fr)`,
+                }}
+                aria-hidden="true"
+              >
+                {resolvedBarLabels.map((lbl, i) => (
                   <div key={lbl} className="proc-bar-col">
                     <div className="proc-bar-track">
                       <span
                         className={`proc-bar-fill${
                           i <= activeIndex ? " is-lit" : ""
                         }`}
-                        style={{ height: `${activeStep.bars[i]}%` }}
+                        style={{ height: `${activeStep.bars[i] ?? 100}%` }}
                       />
                     </div>
                     <span className="proc-bar-lbl">{lbl}</span>
@@ -360,7 +436,7 @@ export function ProcessWorkflow() {
             </div>
 
             <ol className="proc-steps-list">
-              {WORKFLOW_STEPS.map((step, idx) => {
+              {steps.map((step, idx) => {
                 const isActive = activeIndex === idx;
                 const isDone = idx < activeIndex;
                 return (
@@ -387,6 +463,8 @@ export function ProcessWorkflow() {
                 );
               })}
             </ol>
+
+            {footnote && <p className="proc-footnote">{footnote}</p>}
           </div>
         </div>
       </div>

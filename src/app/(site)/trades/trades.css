@@ -1,0 +1,469 @@
+/* ==========================================================================
+   Trades Main Page (/trades/) — Creative Subcontractor Architectural Layouts
+   ========================================================================== */
+
+.trades-page {
+  background: var(--color-bg);
+}
+
+/* ---- 02. Grouped 12-Trade Real Photo Directory ---- */
+.tr-group {
+  margin-top: 44px;
+}
+
+.tr-group:first-of-type {
+  margin-top: 28px;
+}
+
+.tr-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+  border-bottom: 2px solid var(--color-heading);
+}
+
+.tr-group-head h3 {
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  font-weight: var(--fw-extrabold);
+  color: var(--color-heading);
+  margin: 0;
+}
+
+.tr-group-count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+  text-transform: uppercase;
+}
+
+.tr-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.tr-cards-grid.is-four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tr-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  border-radius: 14px;
+  overflow: hidden;
+  border: var(--border);
+  background: var(--color-white);
+  scroll-margin-top: 112px;
+  transition:
+    border-color 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out);
+}
+
+.tr-card:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgb(23 23 23 / 0.09);
+}
+
+.tr-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--color-dark-section);
+}
+
+.tr-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tr-div-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgb(15 17 19 / 0.86);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+}
+
+.tr-card-body {
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.tr-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tr-card-body h4 {
+  font-size: 1.1rem;
+  font-weight: var(--fw-extrabold);
+  line-height: 1.24;
+  color: var(--color-heading);
+  margin: 0;
+}
+
+.tr-card-body p {
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.tr-card:hover .sv2-go {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-dark);
+  transform: translate(2px, -2px);
+}
+
+.tr-notes-bar {
+  margin-top: 34px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tr-note-box {
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: var(--color-white);
+  border: var(--border);
+  border-left: 3px solid var(--color-accent);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--color-heading);
+}
+
+.tr-note-box a {
+  color: var(--color-heading);
+  font-weight: var(--fw-bold);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 4px;
+}
+
+.tr-note-box a:hover {
+  color: var(--color-accent);
+}
+
+/* ---- 03. Partial-Scope Matrix ("Order only the part you install") ---- */
+.tr-matrix-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  border: var(--border);
+  background: var(--color-white);
+  box-shadow: 0 14px 34px rgb(23 23 23 / 0.05);
+}
+
+.tr-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tr-matrix thead th {
+  background: var(--color-hero-bg);
+  color: var(--color-on-dark);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 15px 20px;
+}
+
+.tr-matrix tbody tr {
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color 0.2s var(--ease-out);
+}
+
+.tr-matrix tbody tr:last-child {
+  border-bottom: none;
+}
+
+.tr-matrix tbody tr:hover {
+  background: var(--color-bg);
+}
+
+.tr-matrix tbody th {
+  width: 24%;
+  padding: 16px 20px;
+  font-size: 0.94rem;
+  font-weight: var(--fw-extrabold);
+  color: var(--color-heading);
+  vertical-align: top;
+}
+
+.tr-matrix tbody td {
+  padding: 16px 20px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--color-text);
+  vertical-align: top;
+}
+
+.tr-matrix-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: var(--fw-bold);
+  color: var(--color-accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tr-matrix-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tr-matrix-foot {
+  margin: 18px 0 0;
+  font-size: 0.95rem;
+  font-weight: var(--fw-medium);
+  color: var(--color-heading);
+}
+
+/* ---- 04. Cross-Discipline Sheet Audit (Dark Blueprint Band) ---- */
+.tr-audit-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.tr-audit-note {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: rgb(255 100 30 / 0.1);
+  border: 1px solid rgb(255 100 30 / 0.3);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--color-on-dark);
+}
+
+.tr-trace-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.tr-trace-list li {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 18px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.tr-trace-tag {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.tr-trace-text {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--color-on-dark);
+}
+
+/* ---- 05. Scope Boundary Ledger ("Where your scope stops") ---- */
+.tr-boundary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tr-boundary-card {
+  padding: 24px 22px;
+  border-radius: 14px;
+  background: var(--color-white);
+  border: var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.22s var(--ease-out);
+}
+
+.tr-boundary-card:hover {
+  border-color: var(--color-accent);
+}
+
+.tr-boundary-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.tr-boundary-card h3 {
+  font-size: 1.06rem;
+  font-weight: var(--fw-extrabold);
+  color: var(--color-heading);
+  margin: 0;
+}
+
+.tr-boundary-card p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.tr-boundary-foot {
+  margin: 24px 0 0;
+  padding: 16px 20px;
+  border-radius: 10px;
+  background: var(--color-white);
+  border: var(--border);
+  border-left: 3px solid var(--color-accent);
+  font-size: 0.95rem;
+  color: var(--color-heading);
+  font-weight: var(--fw-medium);
+}
+
+/* ---- 06. Pricing Option Contrast Panels ---- */
+.tr-options-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.tr-option-card {
+  padding: 36px 34px;
+  border-radius: 16px;
+  background: var(--color-bg);
+  border: var(--border);
+}
+
+.tr-option-card.is-dark {
+  background: var(--color-hero-bg);
+  border-color: var(--color-dark-border);
+  border-top: 3px solid var(--color-accent);
+  color: var(--color-on-dark);
+}
+
+.tr-option-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+  margin-bottom: 12px;
+}
+
+.tr-option-card h3 {
+  font-size: 1.45rem;
+  font-weight: var(--fw-extrabold);
+  color: var(--color-heading);
+  margin: 0 0 12px;
+}
+
+.tr-option-card.is-dark h3 {
+  color: var(--color-on-dark);
+}
+
+.tr-option-card p {
+  font-size: 0.96rem;
+  line-height: 1.66;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.tr-option-card.is-dark p {
+  color: var(--color-on-dark-muted);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1100px) {
+  .tr-cards-grid.is-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .tr-cards-grid,
+  .tr-boundary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tr-notes-bar,
+  .tr-audit-grid,
+  .tr-options-split {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 720px) {
+  .tr-cards-grid,
+  .tr-cards-grid.is-four,
+  .tr-boundary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tr-trace-list li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .tr-matrix thead {
+    display: none;
+  }
+
+  .tr-matrix tbody th,
+  .tr-matrix tbody td {
+    display: block;
+    width: 100%;
+    padding: 10px 16px;
+  }
+
+  .tr-matrix tbody th {
+    padding-top: 16px;
+    padding-bottom: 4px;
+  }
+
+  .tr-matrix tbody td:last-child {
+    padding-bottom: 16px;
+  }
+
+  .tr-option-card {
+    padding: 26px 22px;
+  }
+}

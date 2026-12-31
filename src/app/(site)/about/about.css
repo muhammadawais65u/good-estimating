@@ -141,9 +141,9 @@
 
 .ab-hero-title {
   color: var(--color-on-dark);
-  font-size: clamp(2.2rem, 3.6vw, 3.65rem);
+  font-size: clamp(2.15rem, 3.4vw, 3.45rem);
   font-weight: var(--fw-extrabold);
-  line-height: 1.05;
+  line-height: 1.04;
   letter-spacing: var(--ls-h1);
   margin: 0 0 18px;
 }
@@ -277,18 +277,18 @@
 }
 
 .ab-h2-light {
-  font-size: clamp(1.9rem, 3vw, 2.85rem);
+  font-size: clamp(2rem, 3.2vw, 3.05rem);
   font-weight: var(--fw-extrabold);
-  line-height: 1.08;
+  line-height: 1.07;
   letter-spacing: var(--ls-h1);
   color: var(--color-heading);
   margin: 0 0 14px;
 }
 
 .ab-h2-dark {
-  font-size: clamp(1.9rem, 3vw, 2.85rem);
+  font-size: clamp(2rem, 3.2vw, 3.05rem);
   font-weight: var(--fw-extrabold);
-  line-height: 1.08;
+  line-height: 1.07;
   letter-spacing: var(--ls-h1);
   color: var(--color-on-dark);
   margin: 0 0 14px;

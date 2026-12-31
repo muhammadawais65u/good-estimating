@@ -14,6 +14,9 @@ export const sampleHref = `mailto:${business.email}?subject=Request%20a%20Sample
 export const pages = [
   "/",
   "/services/",
+  "/services/construction-bid-estimating-services/",
+  "/services/concrete-estimating-services/",
+  "/trades/",
   "/mechanical-estimating-services/",
   "/about/",
   "/contact/",
