@@ -11,7 +11,7 @@ export const serviceDropdownItems = [
   {
     label: "Construction Bid Estimating",
     description: "Complete CSI-organized labor, material & equipment bids",
-    href: "/services/#construction-bid-estimating",
+    href: "/services/construction-bid-estimating-services/",
   },
   {
     label: "Quantity & Material Takeoffs",

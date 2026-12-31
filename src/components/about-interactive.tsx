@@ -51,14 +51,25 @@ const CHECK_STEPS = [
 export function AboutCheckPipeline() {
   const [active, setActive] = useState(0);
   const progressPct = ((active + 1) / CHECK_STEPS.length) * 100;
+  const current = CHECK_STEPS[active];
 
   return (
-    <div className="ab-pipeline">
-      <div className="ab-pipeline-bar" aria-hidden="true">
+    <div className="abt-console">
+      <div className="abt-console-head">
+        <div className="abt-console-status">
+          <span className="abt-console-dot" aria-hidden="true" />
+          <span>
+            STAGE {current.num} / 05 · {current.title.toUpperCase()}
+          </span>
+        </div>
+        <div className="abt-console-pct">{Math.round(progressPct)}% VERIFIED</div>
+      </div>
+
+      <div className="abt-console-rail" aria-hidden="true">
         <span style={{ width: `${progressPct}%` }} />
       </div>
 
-      <ol className="ab-pipeline-grid">
+      <ol className="abt-console-grid">
         {CHECK_STEPS.map((step, idx) => {
           const Icon = step.icon;
           const isActive = idx === active;
@@ -67,16 +78,16 @@ export function AboutCheckPipeline() {
             <li key={step.num}>
               <button
                 type="button"
-                className={`ab-step-card${isActive ? " is-active" : ""}${
+                className={`abt-step-btn${isActive ? " is-active" : ""}${
                   isReached ? " is-reached" : ""
                 }`}
                 onClick={() => setActive(idx)}
                 onMouseEnter={() => setActive(idx)}
               >
-                <span className="ab-step-top">
-                  <span className="ab-step-num">{step.num}</span>
-                  <span className="ab-step-icon" aria-hidden="true">
-                    <Icon size={17} strokeWidth={2.1} />
+                <span className="abt-step-meta">
+                  <span className="abt-step-num">{step.num}</span>
+                  <span className="abt-step-icon" aria-hidden="true">
+                    <Icon size={16} strokeWidth={2.1} />
                   </span>
                 </span>
                 <h3>{step.title}</h3>
