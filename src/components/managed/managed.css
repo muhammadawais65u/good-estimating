@@ -1,0 +1,113 @@
+/* Free-form text sections written in the page editor (.rt-body). */
+.rt-body {
+  max-width: 860px;
+  color: var(--color-text);
+  line-height: var(--lh-body);
+}
+.rt-body::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.rt-body > * + * {
+  margin-top: 18px;
+}
+.rt-body h2,
+.rt-body h3,
+.rt-body h4 {
+  color: var(--color-heading);
+}
+.rt-body > * + h2 {
+  margin-top: 40px;
+}
+.rt-body > * + h3,
+.rt-body > * + h4 {
+  margin-top: 30px;
+}
+.rt-body ul,
+.rt-body ol {
+  padding-left: 24px;
+}
+.rt-body ul {
+  list-style: disc;
+}
+.rt-body ol {
+  list-style: decimal;
+}
+.rt-body li + li {
+  margin-top: 8px;
+}
+.rt-body a {
+  color: var(--color-accent-ink);
+  text-decoration: underline;
+}
+.rt-body blockquote {
+  margin-left: 0;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--color-accent);
+}
+.rt-body table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-white);
+}
+.rt-body th,
+.rt-body td {
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+.rt-body th {
+  color: var(--color-heading);
+}
+.rt-img {
+  margin: 0;
+}
+.rt-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+.rt-img.is-half {
+  max-width: 50%;
+}
+@media (min-width: 721px) {
+  .rt-img.is-left {
+    float: left;
+    width: 44%;
+    margin: 6px 28px 16px 0;
+  }
+  .rt-img.is-right {
+    float: right;
+    width: 44%;
+    margin: 6px 0 16px 28px;
+  }
+}
+@media (max-width: 720px) {
+  .rt-img.is-half {
+    max-width: 100%;
+  }
+  .rt-body table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* An odd number of dark cards: the last one fills the row. */
+@media (min-width: 769px) {
+  .td-details-grid > .td-detail-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Imported card grids have no photo card, so the last card fills the row. */
+@media (min-width: 1025px) {
+  .td-cover-grid > .td-cover-card:last-child:nth-child(3n + 1) {
+    grid-column: span 3;
+  }
+  .td-cover-grid > .td-cover-card:last-child:nth-child(3n + 2) {
+    grid-column: span 2;
+  }
+}

@@ -2,20 +2,30 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Inbox, LayoutDashboard, Users } from "lucide-react";
+import { FileText, Inbox, LayoutDashboard, Users } from "lucide-react";
 
 const LINKS = [
-  { href: "/dashboard/", label: "Overview", icon: LayoutDashboard, exact: true, admin: false },
-  { href: "/dashboard/leads/", label: "Quote Requests", icon: Inbox, exact: false, admin: false },
-  { href: "/dashboard/users/", label: "Users & Roles", icon: Users, exact: false, admin: true },
+  { href: "/dashboard/", label: "Overview", icon: LayoutDashboard, exact: true, show: "all" },
+  { href: "/dashboard/leads/", label: "Quote Requests", icon: Inbox, exact: false, show: "all" },
+  { href: "/dashboard/pages/", label: "Services & Trades", icon: FileText, exact: false, show: "pages" },
+  { href: "/dashboard/users/", label: "Users & Roles", icon: Users, exact: false, show: "users" },
 ];
 
-export function DashNav({ showUsers }: { showUsers: boolean }) {
+export function DashNav({
+  showUsers,
+  showPages,
+}: {
+  showUsers: boolean;
+  showPages: boolean;
+}) {
   const path = usePathname().replace(/\/?$/, "/");
   return (
     <nav className="adm-nav" aria-label="Dashboard">
       <p className="adm-nav-label">{"// Menu"}</p>
-      {LINKS.filter((l) => !l.admin || showUsers).map(
+      {LINKS.filter(
+        (l) =>
+          l.show === "all" || (l.show === "users" ? showUsers : showPages),
+      ).map(
         ({ href, label, icon: Icon, exact }) => {
           const active = exact ? path === href : path.startsWith(href);
           return (

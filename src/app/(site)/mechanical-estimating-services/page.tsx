@@ -1,11 +1,12 @@
-import { ServicePage } from "@/components/service-page";
-import { mechanical } from "@/content/services";
-import { pageMetadata } from "@/lib/seo";
-export const metadata = pageMetadata(
-  "Mechanical Estimating & Takeoff Services | Good Estimating LLC",
-  "Mechanical quantity takeoffs and material and labor estimates for HVAC, ductwork, piping and equipment within your agreed project scope.",
-  "/mechanical-estimating-services/",
-);
+import { ManagedPage, managedMetadata } from "@/components/managed/managed-page";
+
+// Edited in the dashboard. Publishing refreshes the page at once; the hourly
+// refresh is a fallback. The original design is in ./original.tsx.
+export const revalidate = 3600;
+const PATH = "/mechanical-estimating-services/";
+
+export const generateMetadata = () => managedMetadata(PATH);
+
 export default function Page() {
-  return <ServicePage service={mechanical} />;
+  return <ManagedPage path={PATH} />;
 }

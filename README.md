@@ -13,7 +13,19 @@ npm run dev
 
 Open http://localhost:3000. For a production preview, run `npm run build` followed by `npm start`. Use `npm run typecheck` and `npm run lint` for static checks.
 
-## Editing
+## Editing service and trade pages in the dashboard
+
+`/dashboard/pages/` (admin and manager roles) edits the services and trades pages without code:
+
+- **Import from Word:** upload a `.docx` and a main photo. The file is turned into a designed draft in the browser by fixed rules (`src/lib/pages/word.ts`, using `mammoth`); no AI service or key is used. The page address, Google title and description come from the table at the top of the file. Each Heading 2 becomes a section.
+- **Editor** (`/page-editor/`): type on the page itself, format text, add, copy, move or delete cards and sections, replace photos, insert tables. **Save draft** does not change the website; **Publish** does.
+- **Reset** returns a built-in page to its original design, kept in code as `original.tsx` next to its `page.tsx`. Once a built-in page is published from the dashboard, changes to `original.tsx` do not show until it is reset.
+
+New pages are served at `/services/<name>/` and join the sitemap when published. The header menus are still set in `src/content/navigation.ts`.
+
+Content is stored as JSON in `site_pages` and photos in `site_media` (see `db/schema.sql`). After updating from an older version, run `npm run db:setup` once to create these tables. Every save is checked on the server against an allowlist (`sanitizeDoc` in `src/lib/pages/doc.ts`).
+
+## Editing in code
 
 - `src/content/homepage.ts`: homepage services, trades, process and FAQs. `src/app/homepage.css` contains the homepage-specific layout.
 - `src/content/navigation.ts`: shared desktop, mobile and footer navigation, including homepage section links.
@@ -52,7 +64,7 @@ Database schema: `db/schema.sql`.
 
 Copy `.env.example` to `.env.local` if needed. `SITE_INDEXABLE` defaults to false: pages emit noindex/nofollow and robots.txt disallows crawling. Set `SITE_INDEXABLE=true` **only on the actual production deployment**, then rebuild. Keep it false on all previews/staging, even when `NODE_ENV=production`. Production allows crawling and advertises the sitemap. Noindex is not access control; protect confidential previews with hosting authentication if needed.
 
-All canonicals point to `https://goodestimatings.com` with trailing slashes. The sitemap lists only the five implemented canonical routes. Set optional `GOOGLE_SITE_VERIFICATION` to the actual supplied verification token and rebuild. Open Graph text metadata is present; no fabricated image or verification identifier is used. There are no analytics trackers.
+All canonicals point to `https://goodestimatings.com` with trailing slashes. The sitemap lists the canonical routes in `src/content/business.ts` plus pages published from the dashboard. Set optional `GOOGLE_SITE_VERIFICATION` to the actual supplied verification token and rebuild. Open Graph text metadata is present; no fabricated image or verification identifier is used. There are no analytics trackers.
 
 **Before replacing the live site, review the current production URL inventory and create any needed explicit 301 redirects.** Audit existing backlinks, indexed URLs and canonical/trailing-slash behavior. Do not redirect all missing paths to the homepage; the custom not-found page returns an actual 404. Confirm production indexing, provider behavior if added, business copy and the supplied logo before launch.
 
