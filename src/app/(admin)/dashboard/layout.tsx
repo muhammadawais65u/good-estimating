@@ -38,7 +38,10 @@ export default async function DashboardLayout({
             <small>Dashboard</small>
           </span>
         </Link>
-        <DashNav showUsers={can(user.role, "users.manage")} />
+        <DashNav
+          showUsers={can(user.role, "users.manage")}
+          showPages={can(user.role, "pages.edit")}
+        />
         <div className="adm-side-foot">
           <Link href="/" className="adm-side-link" target="_blank">
             <ExternalLink size={16} aria-hidden="true" /> View website

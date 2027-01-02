@@ -57,3 +57,29 @@ alter table admin_users add column if not exists active boolean not null default
 alter table admin_users drop constraint if exists admin_users_role_check;
 alter table admin_users add constraint admin_users_role_check
   check (role in ('admin', 'manager', 'viewer'));
+
+-- Editable service & trade pages (added later; safe on existing databases).
+-- A built-in page without a row (or without `published`) shows its original code.
+create table if not exists site_pages (
+  id           serial primary key,
+  path         text not null unique,
+  kind         text not null check (kind in ('builtin', 'service', 'trade')),
+  name         text not null,
+  draft        jsonb not null,
+  published    jsonb,
+  rev          integer not null default 1,
+  updated_at   timestamptz not null default now(),
+  updated_by   text,
+  published_at timestamptz
+);
+
+-- Photos uploaded in the page editor, served from /media/<id>/.
+create table if not exists site_media (
+  id         uuid primary key default gen_random_uuid(),
+  name       text not null,
+  mime       text not null,
+  width      integer not null,
+  height     integer not null,
+  bytes      bytea not null,
+  created_at timestamptz not null default now()
+);

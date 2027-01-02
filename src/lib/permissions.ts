@@ -9,13 +9,14 @@ export const PERMISSIONS = [
   "leads.view",
   "leads.edit",
   "leads.delete",
+  "pages.edit",
   "users.manage",
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 
 const GRANTS: Record<Role, readonly Permission[]> = {
-  admin: ["leads.view", "leads.edit", "leads.delete", "users.manage"],
-  manager: ["leads.view", "leads.edit"],
+  admin: ["leads.view", "leads.edit", "leads.delete", "pages.edit", "users.manage"],
+  manager: ["leads.view", "leads.edit", "pages.edit"],
   viewer: ["leads.view"],
 };
 
@@ -30,7 +31,7 @@ export const ROLE_INFO: Record<Role, { label: string; description: string }> = {
   },
   manager: {
     label: "Manager",
-    description: "Can view quote requests, change their status and add notes.",
+    description: "Can work on quote requests and edit website pages.",
   },
   viewer: {
     label: "Viewer",
@@ -42,5 +43,6 @@ export const PERMISSION_LABEL: Record<Permission, string> = {
   "leads.view": "View quote requests",
   "leads.edit": "Change status & notes",
   "leads.delete": "Delete requests",
+  "pages.edit": "Edit website pages",
   "users.manage": "Manage users & roles",
 };
